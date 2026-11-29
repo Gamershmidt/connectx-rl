@@ -1,0 +1,64 @@
+# ДЗ3: анализ ошибок, срезы, проверки устойчивости и ограничения выбранного решения.
+#
+# Выбранное решение — полная модель раунда 2 ДЗ2 (homework2.md, §8): threats_shaped_mlp
+# (признаки угроз на входе + штраф −0,5 за пропущенную победу или незакрытую угрозу),
+# macro score 0,345 ± 0,008 на тесте ДЗ2 (seed 4000) против 0,285 у baseline.
+# Новые улучшения и абляции не делаются. Гиперпараметры не подбираются.
+#
+# Где проводится анализ. Валидация ДЗ2 (seed 1000, random + tactical) уже использована для выбора
+# чекпойнтов, а тесты ДЗ2 (seed 3000, 4000) — для выводов ДЗ2. Поэтому для анализа ошибок и срезов
+# заведён отдельный диагностический набор: тот же протокол, что у теста ДЗ2 (4 соперника, по 400
+# партий, 2 случайных первых хода, половина партий первым ходом), новый seed 5000. По нему не
+# выбирается ни чекпойнт, ни настройка: он только описывает поведение уже выбранной модели.
+
+name: hw3
+base_config: configs/hw2_round2/threats_shaped_mlp.yaml
+
+selected:
+  arm: threats_shaped_mlp
+  runs: runs/threats_shaped_mlp
+  seeds: [0, 1, 2, 3, 4]
+  hw2_test_results: results/hw2_round2/threats_shaped_mlp   # тест ДЗ2, seed 4000 (переиспользуется в R1)
+
+reference:                      # baseline ДЗ1 — только как точка сравнения в таблицах
+  arm: baseline_dqn
+  runs: runs/baseline_dqn
+  seeds: [0, 1, 2, 3, 4]
+  hw2_test_results: results/hw2_round2/baseline_dqn
+
+diagnostic:
+  opponents: [random, tactical, lookahead, kaggle_negamax]
+  games_per_opponent: 400
+  seed: 5000
+  opening_plies: 2
+
+robustness:
+  # R1. Seed. (а) Пять новых запусков обучения (сиды 5–9) той же конфигурации.
+  #     (б) Пять исходных моделей на других независимых наборах партий: тот же протокол, другой seed.
+  extra_seeds:
+    arm: hw3_seeds5_9
+    seeds: [5, 6, 7, 8, 9]
+  eval_sets: [4000, 5000, 6000, 7000, 8000, 9000]   # 4000 — тест ДЗ2 (переиспользуется), 5000 — диагностический
+  # R2. Гауссовский шум N(0, σ²) на входных плоскостях во время игры (модель не переобучается).
+  noise:
+    sigmas: [0.0, 0.05, 0.1, 0.2, 0.3, 0.5, 1.0]
+    channels:
+      all: [0, 1, 2, 3]       # все 4 плоскости
+      pieces: [0, 1]          # только фишки
+      threats: [2, 3]         # только признаки угроз
+    reference_channels: [0, 1]   # у baseline только 2 плоскости (фишки)
+  # R3. Сокращение обучения: 100%, 50%, 20% партий. Валидация (seed 1000) и диагностический набор те же.
+  #     Основной вариант (schedule: fixed): меняется только train.episodes, расписание ε как в конфиге
+  #     (ε доходит до 0,05 за 30 000 партий) — строго один фактор, как требует задание.
+  #     Дополнительный вариант (schedule: scaled): расписание ε сжато вместе с бюджетом (ε доходит до 0,05
+  #     на половине обучения). Меняет два ключа и нужен только для разделения эффекта опыта и эффекта ε.
+  budget:
+    - {arm: hw3_budget50_fixed_eps, fraction: 0.5, schedule: fixed, overrides: {train.episodes: 30000}}
+    - {arm: hw3_budget20_fixed_eps, fraction: 0.2, schedule: fixed, overrides: {train.episodes: 12000}}
+    - {arm: hw3_budget50, fraction: 0.5, schedule: scaled, overrides: {train.episodes: 30000, train.eps_decay_episodes: 15000}}
+    - {arm: hw3_budget20, fraction: 0.2, schedule: scaled, overrides: {train.episodes: 12000, train.eps_decay_episodes: 6000}}
+  budget_seeds: [0, 1, 2, 3, 4]
+  # R4. Сдвиг условий игры без переобучения: (а) длина случайного дебюта; (б) соперники, которых не было
+  #     ни в обучении, ни в валидации, ни в тесте ДЗ2 (поиск на 1, 2 и 4 хода).
+  openings: [0, 2, 4, 6, 8]
+  new_opponents: [lookahead1, lookahead2, lookahead4]

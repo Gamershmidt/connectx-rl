@@ -1,0 +1,15 @@
+{
+ "seed": 6,
+ "best_val_macro": 0.6487499999999999,
+ "best_episode": 44000,
+ "train_time_s": 757.6,
+ "steps": 400203,
+ "updates": 335685,
+ "env": {
+  "python": "3.11.16",
+  "torch": "2.15.0",
+  "numpy": "2.4.6",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "processor": "arm"
+ }
+}

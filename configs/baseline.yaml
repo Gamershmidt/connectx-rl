@@ -9,7 +9,7 @@ model:
 train:
   opponents: [random]          # пул соперников для обучения (train-пул)
   episodes: 60000              # партий на один запуск (~10 мин CPU на сид)
-  gamma: 0.9                   # выбран по val (seed 0): при 0.99 ценности «размываются», см. README §4
+  gamma: 0.9                   # выбран по val (seed 0): при 0.99 ценности «размываются», см. homework1.md §4
   lr: 0.0005
   batch_size: 256
   buffer_size: 100000

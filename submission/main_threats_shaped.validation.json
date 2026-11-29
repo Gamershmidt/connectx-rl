@@ -1,0 +1,38 @@
+{
+  "positions": 213,
+  "agreement": 1.0,
+  "max_torch_numpy_q_error": 0.0,
+  "checkpoint": "runs/threats_shaped_mlp/seed4/best.pt",
+  "checkpoint_sha256": "7b96524c57c68dca16c00b140350f1f9d02b03f717ef96f9a60545809d80c377",
+  "submission_sha256": "067b589987e4392e774a8e2159293b3615447e39375e7b4086ccc3136e971617",
+  "size_kb": 539.8,
+  "kaggle_env_games": [
+    {
+      "opponent": "random",
+      "rewards_agent": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "opponent": "negamax",
+      "rewards_agent": [
+        0,
+        -1,
+        -1,
+        0,
+        1,
+        -1,
+        -1,
+        -1
+      ]
+    }
+  ],
+  "kaggle_env_errors": 0
+}

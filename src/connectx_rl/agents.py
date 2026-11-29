@@ -184,7 +184,7 @@ def to_kaggle_fn(agent: Agent, seed: int = 0) -> Callable:
 # ----------------------------------------------------------------------- registry
 def make_agent(spec: str) -> Agent:
     """Фабрика: 'random' | 'tactical' | 'lookahead' | 'lookahead<d>' | 'kaggle_negamax'
-    | 'kaggle_random' | 'dqn:<path/to/checkpoint.pt>'."""
+    | 'kaggle_random' | 'dqn:<path/to/checkpoint.pt>' | 'noisydqn:<sigma>:<каналы>:<path>' (ДЗ3)."""
     if spec == "random":
         return RandomAgent()
     if spec == "tactical":
@@ -198,4 +198,8 @@ def make_agent(spec: str) -> Agent:
         from .model import DQNAgent
 
         return DQNAgent.from_checkpoint(spec[len("dqn:"):])
+    if spec.startswith("noisydqn:"):
+        from .model import NoisyDQNAgent
+
+        return NoisyDQNAgent.from_spec(spec)
     raise ValueError(f"неизвестный агент: {spec}")

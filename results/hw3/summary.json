@@ -1,0 +1,4801 @@
+{
+ "registry": {
+  "name": "hw3",
+  "base_config": "configs/hw2_round2/threats_shaped_mlp.yaml",
+  "selected": {
+   "arm": "threats_shaped_mlp",
+   "runs": "runs/threats_shaped_mlp",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hw2_test_results": "results/hw2_round2/threats_shaped_mlp"
+  },
+  "reference": {
+   "arm": "baseline_dqn",
+   "runs": "runs/baseline_dqn",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hw2_test_results": "results/hw2_round2/baseline_dqn"
+  },
+  "diagnostic": {
+   "opponents": [
+    "random",
+    "tactical",
+    "lookahead",
+    "kaggle_negamax"
+   ],
+   "games_per_opponent": 400,
+   "seed": 5000,
+   "opening_plies": 2
+  },
+  "robustness": {
+   "extra_seeds": {
+    "arm": "hw3_seeds5_9",
+    "seeds": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "eval_sets": [
+    4000,
+    5000,
+    6000,
+    7000,
+    8000,
+    9000
+   ],
+   "noise": {
+    "sigmas": [
+     0.0,
+     0.05,
+     0.1,
+     0.2,
+     0.3,
+     0.5,
+     1.0
+    ],
+    "channels": {
+     "all": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "pieces": [
+      0,
+      1
+     ],
+     "threats": [
+      2,
+      3
+     ]
+    },
+    "reference_channels": [
+     0,
+     1
+    ]
+   },
+   "budget": [
+    {
+     "arm": "hw3_budget50_fixed_eps",
+     "fraction": 0.5,
+     "schedule": "fixed",
+     "overrides": {
+      "train.episodes": 30000
+     }
+    },
+    {
+     "arm": "hw3_budget20_fixed_eps",
+     "fraction": 0.2,
+     "schedule": "fixed",
+     "overrides": {
+      "train.episodes": 12000
+     }
+    },
+    {
+     "arm": "hw3_budget50",
+     "fraction": 0.5,
+     "schedule": "scaled",
+     "overrides": {
+      "train.episodes": 30000,
+      "train.eps_decay_episodes": 15000
+     }
+    },
+    {
+     "arm": "hw3_budget20",
+     "fraction": 0.2,
+     "schedule": "scaled",
+     "overrides": {
+      "train.episodes": 12000,
+      "train.eps_decay_episodes": 6000
+     }
+    }
+   ],
+   "budget_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "openings": [
+    0,
+    2,
+    4,
+    6,
+    8
+   ],
+   "new_opponents": [
+    "lookahead1",
+    "lookahead2",
+    "lookahead4"
+   ]
+  }
+ },
+ "diagnostic": {
+  "opponents": [
+   "random",
+   "tactical",
+   "lookahead",
+   "kaggle_negamax"
+  ],
+  "games_per_opponent": 400,
+  "seed": 5000,
+  "opening_plies": 2
+ },
+ "environment": {
+  "python": "3.11.16",
+  "torch": "2.15.0",
+  "numpy": "2.4.6",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "processor": "arm"
+ },
+ "diag": {
+  "selected": {
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "n_games": 8000,
+   "macro_per_seed": [
+    0.33875,
+    0.3446875,
+    0.33093750000000005,
+    0.34062499999999996,
+    0.356875
+   ],
+   "macro_mean": 0.342375,
+   "macro_std": 0.009521255005250081,
+   "macro_ci95": [
+    0.3295625,
+    0.35524999999999995
+   ],
+   "per_opponent": {
+    "random": 0.9664999999999999,
+    "tactical": 0.29724999999999996,
+    "lookahead": 0.0045,
+    "kaggle_negamax": 0.10124999999999999
+   },
+   "missed_win": 0.1036988110964333,
+   "missed_block": 0.4897579143389199,
+   "blunder": 0.25960219478737995,
+   "n_win_opps": 3028,
+   "n_missed_wins": 314,
+   "n_block_opps": 6981,
+   "n_missed_blocks": 3419,
+   "n_safe_opps": 2916,
+   "n_blunders": 757
+  },
+  "reference": {
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "n_games": 8000,
+   "macro_per_seed": [
+    0.29312499999999997,
+    0.2884375,
+    0.29468750000000005,
+    0.28125,
+    0.27625
+   ],
+   "macro_mean": 0.28674999999999995,
+   "macro_std": 0.007857992547400394,
+   "macro_ci95": [
+    0.2756859375,
+    0.2979390625
+   ],
+   "per_opponent": {
+    "random": 0.9109999999999999,
+    "tactical": 0.1895,
+    "lookahead": 0.001,
+    "kaggle_negamax": 0.0455
+   },
+   "missed_win": 0.28709476309226933,
+   "missed_block": 0.859920777817789,
+   "blunder": 0.22962583290620195,
+   "n_win_opps": 3208,
+   "n_missed_wins": 921,
+   "n_block_opps": 5554,
+   "n_missed_blocks": 4776,
+   "n_safe_opps": 1951,
+   "n_blunders": 448
+  },
+  "references": {
+   "random": {
+    "seeds": [
+     0
+    ],
+    "n_games": 1600,
+    "macro_per_seed": [
+     0.14625
+    ],
+    "macro_mean": 0.14625,
+    "macro_std": 0.0,
+    "macro_ci95": [
+     0.13342968749999998,
+     0.1596875
+    ],
+    "per_opponent": {
+     "random": 0.5375,
+     "tactical": 0.0225,
+     "lookahead": 0.0,
+     "kaggle_negamax": 0.025
+    },
+    "missed_win": 0.7738446411012783,
+    "missed_block": 0.836848635235732,
+    "blunder": 0.19424460431654678,
+    "n_win_opps": 1017,
+    "n_missed_wins": 787,
+    "n_block_opps": 1612,
+    "n_missed_blocks": 1349,
+    "n_safe_opps": 556,
+    "n_blunders": 108
+   },
+   "tactical": {
+    "seeds": [
+     0
+    ],
+    "n_games": 1600,
+    "macro_per_seed": [
+     0.4721875
+    ],
+    "macro_mean": 0.4721875,
+    "macro_std": 0.0,
+    "macro_ci95": [
+     0.455625,
+     0.488125
+    ],
+    "per_opponent": {
+     "random": 0.985,
+     "tactical": 0.5025,
+     "lookahead": 0.02,
+     "kaggle_negamax": 0.38125
+    },
+    "missed_win": 0.0,
+    "missed_block": 0.0,
+    "blunder": 0.0,
+    "n_win_opps": 684,
+    "n_missed_wins": 0,
+    "n_block_opps": 2973,
+    "n_missed_blocks": 0,
+    "n_safe_opps": 2065,
+    "n_blunders": 0
+   },
+   "lookahead": {
+    "seeds": [
+     0
+    ],
+    "n_games": 1600,
+    "macro_per_seed": [
+     0.845
+    ],
+    "macro_mean": 0.845,
+    "macro_std": 0.0,
+    "macro_ci95": [
+     0.8315625,
+     0.858125
+    ],
+    "per_opponent": {
+     "random": 1.0,
+     "tactical": 0.97125,
+     "lookahead": 0.4675,
+     "kaggle_negamax": 0.94125
+    },
+    "missed_win": 0.0,
+    "missed_block": 0.03260146373918829,
+    "blunder": 0.0,
+    "n_win_opps": 1336,
+    "n_missed_wins": 0,
+    "n_block_opps": 1503,
+    "n_missed_blocks": 49,
+    "n_safe_opps": 1783,
+    "n_blunders": 0
+   }
+  },
+  "selected_minus_reference": {
+   "mean": 0.055624999999999994,
+   "std": 0.016694637986491352,
+   "per_seed": [
+    0.045625,
+    0.05625,
+    0.03625,
+    0.05937499999999999,
+    0.080625
+   ],
+   "ci95": [
+    0.039125,
+    0.0721875
+   ],
+   "same_openings": true
+  }
+ },
+ "decision_matrix": {
+  "threats_shaped_mlp": {
+   "rows": [
+    "win",
+    "block",
+    "fork",
+    "trap",
+    "zugzwang",
+    "quiet"
+   ],
+   "cols": [
+    "win",
+    "block",
+    "safe",
+    "unsafe"
+   ],
+   "counts": [
+    [
+     2714,
+     37,
+     183,
+     94
+    ],
+    [
+     0,
+     3562,
+     0,
+     3419
+    ],
+    [
+     0,
+     615,
+     0,
+     459
+    ],
+    [
+     0,
+     0,
+     2159,
+     757
+    ],
+    [
+     0,
+     0,
+     0,
+     15
+    ],
+    [
+     0,
+     0,
+     45157,
+     0
+    ]
+   ]
+  },
+  "baseline_dqn": {
+   "rows": [
+    "win",
+    "block",
+    "fork",
+    "trap",
+    "zugzwang",
+    "quiet"
+   ],
+   "cols": [
+    "win",
+    "block",
+    "safe",
+    "unsafe"
+   ],
+   "counts": [
+    [
+     2287,
+     51,
+     530,
+     340
+    ],
+    [
+     0,
+     778,
+     0,
+     4776
+    ],
+    [
+     0,
+     283,
+     0,
+     472
+    ],
+    [
+     0,
+     0,
+     1503,
+     448
+    ],
+    [
+     0,
+     0,
+     0,
+     2
+    ],
+    [
+     0,
+     0,
+     38456,
+     0
+    ]
+   ]
+  }
+ },
+ "loss_causes": {
+  "threats_shaped_mlp": {
+   "random": {
+    "missed_block": 35,
+    "fork_deep": 4,
+    "blunder": 5,
+    "fork_2ply": 13,
+    "missed_win": 9,
+    "other": 1
+   },
+   "tactical": {
+    "missed_block": 909,
+    "blunder": 252,
+    "zugzwang": 4,
+    "fork_2ply": 151,
+    "missed_win": 49,
+    "fork_deep": 17,
+    "other": 16
+   },
+   "lookahead": {
+    "missed_block": 921,
+    "fork_2ply": 549,
+    "blunder": 385,
+    "fork_deep": 60,
+    "other": 76
+   },
+   "kaggle_negamax": {
+    "missed_block": 1408,
+    "fork_2ply": 213,
+    "zugzwang": 11,
+    "blunder": 87,
+    "other": 34,
+    "fork_deep": 8,
+    "missed_win": 19
+   }
+  },
+  "baseline_dqn": {
+   "random": {
+    "missed_block": 82,
+    "missed_win": 51,
+    "fork_deep": 23,
+    "fork_2ply": 21,
+    "other": 1
+   },
+   "tactical": {
+    "missed_block": 1261,
+    "missed_win": 92,
+    "blunder": 171,
+    "fork_2ply": 86,
+    "fork_deep": 4,
+    "other": 5,
+    "zugzwang": 1
+   },
+   "lookahead": {
+    "missed_block": 1326,
+    "fork_2ply": 414,
+    "blunder": 217,
+    "fork_deep": 30,
+    "other": 11
+   },
+   "kaggle_negamax": {
+    "missed_block": 1731,
+    "missed_win": 33,
+    "blunder": 48,
+    "fork_2ply": 77,
+    "other": 7,
+    "fork_deep": 6,
+    "zugzwang": 1
+   }
+  }
+ },
+ "error_features": {
+  "threats_shaped_mlp": {
+   "n": {
+    "missed_block": 3419,
+    "blunder": 757,
+    "missed_win": 314
+   },
+   "blunder_above_flagged": 1.0,
+   "blunder_created_threat": 0.4227212681638045,
+   "missed_block_created_threat": 0.3521497513892951,
+   "missed_win_blocked_instead": 0.1178343949044586,
+   "missed_win_rate_with_opp_threat": [
+    0.19656786271450857,
+    641
+   ],
+   "missed_win_rate_without_opp_threat": [
+    0.07875994972769167,
+    2387
+   ],
+   "punished": {
+    "missed_block": {
+     "random": [
+      0.19337016574585636,
+      181
+     ],
+     "tactical": [
+      1.0,
+      909
+     ],
+     "lookahead": [
+      1.0,
+      921
+     ],
+     "kaggle_negamax": [
+      1.0,
+      1408
+     ]
+    },
+    "blunder": {
+     "random": [
+      0.15151515151515152,
+      33
+     ],
+     "tactical": [
+      1.0,
+      252
+     ],
+     "lookahead": [
+      1.0,
+      385
+     ],
+     "kaggle_negamax": [
+      1.0,
+      87
+     ]
+    },
+    "missed_win": {
+     "random": [
+      0.09473684210526316,
+      95
+     ],
+     "tactical": [
+      0.28,
+      175
+     ],
+     "lookahead": [
+      null,
+      0
+     ],
+     "kaggle_negamax": [
+      0.4318181818181818,
+      44
+     ]
+    }
+   },
+   "gap": {
+    "win": {
+     "err_median": -0.18656042218208313,
+     "ok_median": 0.5093796849250793,
+     "err_near": 0.28343949044585987,
+     "ok_near": 0.04120267260579064,
+     "n_err": 314,
+     "n_ok": 2694
+    },
+    "block": {
+     "err_median": -0.24680328369140625,
+     "ok_median": 0.2476257085800171,
+     "err_near": 0.22228721848493713,
+     "ok_near": 0.21509009009009009,
+     "n_err": 3419,
+     "n_ok": 3552
+    },
+    "trap": {
+     "err_median": -0.1397729516029358,
+     "ok_median": 0.27460235357284546,
+     "err_near": 0.37780713342140027,
+     "ok_near": 0.17971283001389532,
+     "n_err": 757,
+     "n_ok": 2159
+    }
+   },
+   "block_created_threat_ok": 0.0,
+   "under_opp_threat": {
+    "win": {
+     "yes": 0.2289156626506024,
+     "n_yes": 166,
+     "no": 0.09643605870020965,
+     "n_no": 2862
+    },
+    "block": {
+     "yes": 0.5392857142857143,
+     "n_yes": 280,
+     "no": 0.48768840471571406,
+     "n_no": 6701
+    }
+   }
+  },
+  "baseline_dqn": {
+   "n": {
+    "missed_block": 4776,
+    "blunder": 448,
+    "missed_win": 921
+   },
+   "blunder_above_flagged": 1.0,
+   "blunder_created_threat": 0.59375,
+   "missed_block_created_threat": 0.41331658291457285,
+   "missed_win_blocked_instead": 0.05537459283387622,
+   "missed_win_rate_with_opp_threat": [
+    0.4495305164319249,
+    852
+   ],
+   "missed_win_rate_without_opp_threat": [
+    0.22835314091680814,
+    2356
+   ],
+   "punished": {
+    "missed_block": {
+     "random": [
+      0.17903930131004367,
+      458
+     ],
+     "tactical": [
+      1.0,
+      1261
+     ],
+     "lookahead": [
+      1.0,
+      1326
+     ],
+     "kaggle_negamax": [
+      1.0,
+      1731
+     ]
+    },
+    "blunder": {
+     "random": [
+      0.0,
+      12
+     ],
+     "tactical": [
+      1.0,
+      171
+     ],
+     "lookahead": [
+      1.0,
+      217
+     ],
+     "kaggle_negamax": [
+      1.0,
+      48
+     ]
+    },
+    "missed_win": {
+     "random": [
+      0.0893169877408056,
+      571
+     ],
+     "tactical": [
+      0.3484848484848485,
+      264
+     ],
+     "lookahead": [
+      null,
+      0
+     ],
+     "kaggle_negamax": [
+      0.38372093023255816,
+      86
+     ]
+    }
+   },
+   "gap": {
+    "win": {
+     "err_median": -0.16175705194473267,
+     "ok_median": 0.12405180931091309,
+     "err_near": 0.33659066232356133,
+     "ok_near": 0.386103781882146,
+     "n_err": 921,
+     "n_ok": 2274
+    },
+    "block": {
+     "err_median": -0.2238621711730957,
+     "ok_median": 0.07825636863708496,
+     "err_near": 0.18488274706867672,
+     "ok_near": 0.5710594315245479,
+     "n_err": 4776,
+     "n_ok": 774
+    },
+    "trap": {
+     "err_median": -0.0591350793838501,
+     "ok_median": 0.17102646827697754,
+     "err_near": 0.6584821428571429,
+     "ok_near": 0.27012641383898867,
+     "n_err": 448,
+     "n_ok": 1503
+    }
+   },
+   "block_created_threat_ok": 0.0,
+   "under_opp_threat": {
+    "win": {
+     "yes": 0.5403225806451613,
+     "n_yes": 124,
+     "no": 0.27691309987029833,
+     "n_no": 3084
+    },
+    "block": {
+     "yes": 0.7868852459016393,
+     "n_yes": 122,
+     "no": 0.8615611192930781,
+     "n_no": 5432
+    }
+   }
+  }
+ },
+ "examples": [
+  {
+   "title": "E1. Незакрытая угроза: агент строит свою",
+   "seed": 0,
+   "opponent": "tactical",
+   "game_id": 10,
+   "n_pieces": 18,
+   "situation": "block",
+   "action": "unsafe",
+   "move": 2,
+   "correct": [
+    0
+   ],
+   "error": "missed_block",
+   "q": [
+    0.1451,
+    -0.0125,
+    0.464,
+    0.0936,
+    -0.2616,
+    0.1561,
+    -0.243
+   ],
+   "gap": -0.3188946843147278
+  },
+  {
+   "title": "E1. Незакрытая угроза: диагональ",
+   "seed": 0,
+   "opponent": "tactical",
+   "game_id": 14,
+   "n_pieces": 18,
+   "situation": "block",
+   "action": "unsafe",
+   "move": 4,
+   "correct": [
+    2
+   ],
+   "error": "missed_block",
+   "q": [
+    -0.0869,
+    0.2313,
+    0.0992,
+    0.1021,
+    0.692,
+    0.3546,
+    0.2547
+   ],
+   "gap": -0.5927166938781738
+  },
+  {
+   "title": "E2. Подстава под «висящую» угрозу",
+   "seed": 0,
+   "opponent": "tactical",
+   "game_id": 3,
+   "n_pieces": 17,
+   "situation": "trap",
+   "action": "unsafe",
+   "move": 5,
+   "correct": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "error": "blunder",
+   "q": [
+    0.0105,
+    0.2341,
+    0.3264,
+    0.0307,
+    -0.002,
+    0.6363,
+    0.0496
+   ],
+   "gap": -0.3098510503768921
+  },
+  {
+   "title": "E2. Подстава под «висящую» угрозу (вторая)",
+   "seed": 0,
+   "opponent": "kaggle_negamax",
+   "game_id": 197,
+   "n_pieces": 25,
+   "situation": "trap",
+   "action": "unsafe",
+   "move": 4,
+   "correct": [
+    0,
+    2,
+    6
+   ],
+   "error": "blunder",
+   "q": [
+    0.272,
+    0.37,
+    0.2729,
+    0.2443,
+    0.385,
+    0.4808,
+    -0.1469
+   ],
+   "gap": -0.1121329665184021
+  },
+  {
+   "title": "E3. Пропущенная победа: закрыл угрозу вместо победы",
+   "seed": 0,
+   "opponent": "random",
+   "game_id": 175,
+   "n_pieces": 17,
+   "situation": "win",
+   "action": "block",
+   "move": 5,
+   "correct": [
+    0
+   ],
+   "error": "missed_win",
+   "q": [
+    0.2636,
+    0.3606,
+    0.3076,
+    0.0889,
+    -0.1053,
+    0.5007,
+    0.4055
+   ],
+   "gap": -0.23705294728279114
+  },
+  {
+   "title": "E3. Пропущенная победа: нет угрозы соперника",
+   "seed": 0,
+   "opponent": "random",
+   "game_id": 121,
+   "n_pieces": 25,
+   "situation": "win",
+   "action": "safe",
+   "move": 5,
+   "correct": [
+    4
+   ],
+   "error": "missed_win",
+   "q": [
+    0.9897,
+    0.4384,
+    0.5767,
+    0.851,
+    -0.4074,
+    1.0019,
+    0.0525
+   ],
+   "gap": -1.4092940092086792
+  },
+  {
+   "title": "E4. Ход, после которого соперник ставит вилку",
+   "seed": 0,
+   "opponent": "lookahead",
+   "game_id": 1,
+   "n_pieces": 3,
+   "situation": "quiet",
+   "action": "safe",
+   "move": 0,
+   "correct": [
+    2,
+    5
+   ],
+   "error": null,
+   "q": [
+    0.6698,
+    0.6063,
+    0.6129,
+    0.628,
+    0.6237,
+    0.5603,
+    0.6111
+   ],
+   "gap": null
+  }
+ ],
+ "slice_opponent_side": [
+  {
+   "opponent": "random",
+   "first": true,
+   "n": 1000,
+   "selected": 0.981,
+   "selected_ci": [
+    0.965,
+    0.994
+   ],
+   "reference": 0.96,
+   "reference_ci": [
+    0.941,
+    0.978
+   ],
+   "diff": 0.02100000000000002,
+   "diff_ci": [
+    -0.002,
+    0.04302499999999986
+   ]
+  },
+  {
+   "opponent": "random",
+   "first": false,
+   "n": 1000,
+   "selected": 0.952,
+   "selected_ci": [
+    0.925,
+    0.975
+   ],
+   "reference": 0.862,
+   "reference_ci": [
+    0.818,
+    0.903
+   ],
+   "diff": 0.08999999999999997,
+   "diff_ci": [
+    0.049,
+    0.133
+   ]
+  },
+  {
+   "opponent": "tactical",
+   "first": true,
+   "n": 1000,
+   "selected": 0.371,
+   "selected_ci": [
+    0.3125,
+    0.429
+   ],
+   "reference": 0.2505,
+   "reference_ci": [
+    0.196,
+    0.304
+   ],
+   "diff": 0.1205,
+   "diff_ci": [
+    0.0629875,
+    0.174
+   ]
+  },
+  {
+   "opponent": "tactical",
+   "first": false,
+   "n": 1000,
+   "selected": 0.2235,
+   "selected_ci": [
+    0.178975,
+    0.2695
+   ],
+   "reference": 0.1285,
+   "reference_ci": [
+    0.09,
+    0.16951249999999995
+   ],
+   "diff": 0.095,
+   "diff_ci": [
+    0.0505,
+    0.14301249999999993
+   ]
+  },
+  {
+   "opponent": "lookahead",
+   "first": true,
+   "n": 1000,
+   "selected": 0.009,
+   "selected_ci": [
+    0.001,
+    0.021
+   ],
+   "reference": 0.002,
+   "reference_ci": [
+    0.0,
+    0.009
+   ],
+   "diff": 0.006999999999999999,
+   "diff_ci": [
+    -0.002,
+    0.02
+   ]
+  },
+  {
+   "opponent": "lookahead",
+   "first": false,
+   "n": 1000,
+   "selected": 0.0,
+   "selected_ci": [
+    0.0,
+    0.0
+   ],
+   "reference": 0.0,
+   "reference_ci": [
+    0.0,
+    0.0
+   ],
+   "diff": 0.0,
+   "diff_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "opponent": "kaggle_negamax",
+   "first": true,
+   "n": 1000,
+   "selected": 0.124,
+   "selected_ci": [
+    0.0944875,
+    0.159
+   ],
+   "reference": 0.064,
+   "reference_ci": [
+    0.04,
+    0.08901249999999993
+   ],
+   "diff": 0.06,
+   "diff_ci": [
+    0.0194875,
+    0.10501249999999993
+   ]
+  },
+  {
+   "opponent": "kaggle_negamax",
+   "first": false,
+   "n": 1000,
+   "selected": 0.0785,
+   "selected_ci": [
+    0.0565,
+    0.10301249999999992
+   ],
+   "reference": 0.027,
+   "reference_ci": [
+    0.0129875,
+    0.045
+   ],
+   "diff": 0.051500000000000004,
+   "diff_ci": [
+    0.023,
+    0.07951249999999993
+   ]
+  }
+ ],
+ "slice_phase": [
+  {
+   "error": "missed_win",
+   "phase": "2–9 фишек",
+   "threats_shaped_mlp": {
+    "n": 1633,
+    "errors": 0,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "baseline_dqn": {
+    "n": 1683,
+    "errors": 132,
+    "rate": 0.0784313725490196,
+    "ci": [
+     0.06328358208955225,
+     0.0953544225515564
+    ]
+   }
+  },
+  {
+   "error": "missed_win",
+   "phase": "10–17 фишек",
+   "threats_shaped_mlp": {
+    "n": 613,
+    "errors": 78,
+    "rate": 0.1272430668841762,
+    "ci": [
+     0.10148490099282652,
+     0.15458937198067632
+    ]
+   },
+   "baseline_dqn": {
+    "n": 807,
+    "errors": 361,
+    "rate": 0.4473358116480793,
+    "ci": [
+     0.40725501116366886,
+     0.4818873162339693
+    ]
+   }
+  },
+  {
+   "error": "missed_win",
+   "phase": "18–25 фишек",
+   "threats_shaped_mlp": {
+    "n": 572,
+    "errors": 166,
+    "rate": 0.2902097902097902,
+    "ci": [
+     0.2522361359570662,
+     0.3316252072968491
+    ]
+   },
+   "baseline_dqn": {
+    "n": 579,
+    "errors": 356,
+    "rate": 0.614853195164076,
+    "ci": [
+     0.5743728373702423,
+     0.6524049552941739
+    ]
+   }
+  },
+  {
+   "error": "missed_win",
+   "phase": "26–41 фишка",
+   "threats_shaped_mlp": {
+    "n": 210,
+    "errors": 70,
+    "rate": 0.3333333333333333,
+    "ci": [
+     0.2636429502970584,
+     0.39908256880733944
+    ]
+   },
+   "baseline_dqn": {
+    "n": 139,
+    "errors": 72,
+    "rate": 0.5179856115107914,
+    "ci": [
+     0.43883923630326505,
+     0.5985414310681608
+    ]
+   }
+  },
+  {
+   "error": "missed_block",
+   "phase": "2–9 фишек",
+   "threats_shaped_mlp": {
+    "n": 1277,
+    "errors": 217,
+    "rate": 0.16992952231793265,
+    "ci": [
+     0.14956637720694654,
+     0.19107657052800575
+    ]
+   },
+   "baseline_dqn": {
+    "n": 1419,
+    "errors": 1186,
+    "rate": 0.835799859055673,
+    "ci": [
+     0.8168269700735941,
+     0.8559256200415446
+    ]
+   }
+  },
+  {
+   "error": "missed_block",
+   "phase": "10–17 фишек",
+   "threats_shaped_mlp": {
+    "n": 3542,
+    "errors": 1736,
+    "rate": 0.4901185770750988,
+    "ci": [
+     0.47437593413634904,
+     0.5060653951040702
+    ]
+   },
+   "baseline_dqn": {
+    "n": 2839,
+    "errors": 2502,
+    "rate": 0.8812962310672772,
+    "ci": [
+     0.8703381853444119,
+     0.8935282149154197
+    ]
+   }
+  },
+  {
+   "error": "missed_block",
+   "phase": "18–25 фишек",
+   "threats_shaped_mlp": {
+    "n": 1605,
+    "errors": 1081,
+    "rate": 0.6735202492211838,
+    "ci": [
+     0.649900661560978,
+     0.696419304378745
+    ]
+   },
+   "baseline_dqn": {
+    "n": 1001,
+    "errors": 857,
+    "rate": 0.8561438561438561,
+    "ci": [
+     0.834327075739286,
+     0.8783987937666086
+    ]
+   }
+  },
+  {
+   "error": "missed_block",
+   "phase": "26–41 фишка",
+   "threats_shaped_mlp": {
+    "n": 557,
+    "errors": 385,
+    "rate": 0.6912028725314183,
+    "ci": [
+     0.6493932606505469,
+     0.7326066790352505
+    ]
+   },
+   "baseline_dqn": {
+    "n": 295,
+    "errors": 231,
+    "rate": 0.7830508474576271,
+    "ci": [
+     0.7322522664979971,
+     0.832767131242741
+    ]
+   }
+  },
+  {
+   "error": "blunder",
+   "phase": "2–9 фишек",
+   "threats_shaped_mlp": {
+    "n": 96,
+    "errors": 23,
+    "rate": 0.23958333333333334,
+    "ci": [
+     0.1562097293814433,
+     0.3266147696191878
+    ]
+   },
+   "baseline_dqn": {
+    "n": 105,
+    "errors": 25,
+    "rate": 0.23809523809523808,
+    "ci": [
+     0.16346153846153846,
+     0.32075471698113206
+    ]
+   }
+  },
+  {
+   "error": "blunder",
+   "phase": "10–17 фишек",
+   "threats_shaped_mlp": {
+    "n": 1813,
+    "errors": 411,
+    "rate": 0.226696083838941,
+    "ci": [
+     0.2066444393937545,
+     0.24672385620915033
+    ]
+   },
+   "baseline_dqn": {
+    "n": 1265,
+    "errors": 275,
+    "rate": 0.21739130434782608,
+    "ci": [
+     0.19588295632980424,
+     0.23875078251714424
+    ]
+   }
+  },
+  {
+   "error": "blunder",
+   "phase": "18–25 фишек",
+   "threats_shaped_mlp": {
+    "n": 797,
+    "errors": 229,
+    "rate": 0.28732747804265996,
+    "ci": [
+     0.2576303303824567,
+     0.3196856426086972
+    ]
+   },
+   "baseline_dqn": {
+    "n": 468,
+    "errors": 110,
+    "rate": 0.23504273504273504,
+    "ci": [
+     0.19664342646702862,
+     0.2770368352223191
+    ]
+   }
+  },
+  {
+   "error": "blunder",
+   "phase": "26–41 фишка",
+   "threats_shaped_mlp": {
+    "n": 210,
+    "errors": 94,
+    "rate": 0.44761904761904764,
+    "ci": [
+     0.378848280488026,
+     0.5188724168912848
+    ]
+   },
+   "baseline_dqn": {
+    "n": 113,
+    "errors": 38,
+    "rate": 0.336283185840708,
+    "ci": [
+     0.2589208743842365,
+     0.42242045858514043
+    ]
+   }
+  }
+ ],
+ "phase_exposure": {
+  "late_share": {
+   "random": 0.04737075660084313,
+   "tactical": 0.21401896006894572,
+   "lookahead": 0.050211244718882025,
+   "kaggle_negamax": 0.26438074740755235
+  },
+  "mean_length": {
+   "random": 10.5475,
+   "tactical": 19.608,
+   "lookahead": 14.8035,
+   "kaggle_negamax": 22.844
+  }
+ },
+ "slice_geometry": [
+  {
+   "error": "missed_block",
+   "group": "вертикаль",
+   "threats_shaped_mlp": {
+    "n": 3650,
+    "errors": 1693,
+    "rate": 0.4638356164383562,
+    "ci": [
+     0.4493988605812694,
+     0.4795943569524407
+    ]
+   },
+   "baseline_dqn": {
+    "n": 3053,
+    "errors": 2782,
+    "rate": 0.9112348509662627,
+    "ci": [
+     0.9011132032039477,
+     0.921527715789681
+    ]
+   }
+  },
+  {
+   "error": "missed_block",
+   "group": "горизонталь",
+   "threats_shaped_mlp": {
+    "n": 1827,
+    "errors": 759,
+    "rate": 0.4154351395730706,
+    "ci": [
+     0.3940870342755731,
+     0.43866569529170263
+    ]
+   },
+   "baseline_dqn": {
+    "n": 1554,
+    "errors": 1246,
+    "rate": 0.8018018018018018,
+    "ci": [
+     0.7805801562869998,
+     0.8214965743989733
+    ]
+   }
+  },
+  {
+   "error": "missed_block",
+   "group": "диагональ",
+   "threats_shaped_mlp": {
+    "n": 1482,
+    "errors": 953,
+    "rate": 0.6430499325236168,
+    "ci": [
+     0.6160908900284537,
+     0.6666666666666666
+    ]
+   },
+   "baseline_dqn": {
+    "n": 919,
+    "errors": 725,
+    "rate": 0.7889009793253536,
+    "ci": [
+     0.7618983129546509,
+     0.8147770293361478
+    ]
+   }
+  },
+  {
+   "error": "missed_block",
+   "group": "несколько",
+   "threats_shaped_mlp": {
+    "n": 22,
+    "errors": 14,
+    "rate": 0.6363636363636364,
+    "ci": [
+     0.4090909090909091,
+     0.8181818181818182
+    ]
+   },
+   "baseline_dqn": {
+    "n": 28,
+    "errors": 23,
+    "rate": 0.8214285714285714,
+    "ci": [
+     0.6666666666666666,
+     0.9629629629629629
+    ]
+   }
+  },
+  {
+   "error": "missed_block",
+   "group": "край (0, 6)",
+   "threats_shaped_mlp": {
+    "n": 1986,
+    "errors": 1021,
+    "rate": 0.5140986908358509,
+    "ci": [
+     0.4927238028313202,
+     0.5357876676349279
+    ]
+   },
+   "baseline_dqn": {
+    "n": 1812,
+    "errors": 1646,
+    "rate": 0.9083885209713024,
+    "ci": [
+     0.8942193470820483,
+     0.9209136198544262
+    ]
+   }
+  },
+  {
+   "error": "missed_block",
+   "group": "у края (1, 5)",
+   "threats_shaped_mlp": {
+    "n": 1711,
+    "errors": 879,
+    "rate": 0.5137346580946814,
+    "ci": [
+     0.49116254826175826,
+     0.5374699448989815
+    ]
+   },
+   "baseline_dqn": {
+    "n": 1499,
+    "errors": 1302,
+    "rate": 0.8685790527018012,
+    "ci": [
+     0.8520463672391018,
+     0.88563057875036
+    ]
+   }
+  },
+  {
+   "error": "missed_block",
+   "group": "центр (2–4)",
+   "threats_shaped_mlp": {
+    "n": 3284,
+    "errors": 1519,
+    "rate": 0.4625456760048721,
+    "ci": [
+     0.4465877968936193,
+     0.47778682961774005
+    ]
+   },
+   "baseline_dqn": {
+    "n": 2243,
+    "errors": 1828,
+    "rate": 0.8149799375835934,
+    "ci": [
+     0.7982218236173394,
+     0.831089193825043
+    ]
+   }
+  },
+  {
+   "error": "missed_win",
+   "group": "вертикаль",
+   "threats_shaped_mlp": {
+    "n": 1103,
+    "errors": 18,
+    "rate": 0.016319129646418858,
+    "ci": [
+     0.00909090909090909,
+     0.025293586269196026
+    ]
+   },
+   "baseline_dqn": {
+    "n": 1359,
+    "errors": 243,
+    "rate": 0.17880794701986755,
+    "ci": [
+     0.14727597064974152,
+     0.20802140274913733
+    ]
+   }
+  },
+  {
+   "error": "missed_win",
+   "group": "горизонталь",
+   "threats_shaped_mlp": {
+    "n": 1473,
+    "errors": 144,
+    "rate": 0.09775967413441955,
+    "ci": [
+     0.08161586053328823,
+     0.11598896121333645
+    ]
+   },
+   "baseline_dqn": {
+    "n": 1542,
+    "errors": 475,
+    "rate": 0.30804150453955903,
+    "ci": [
+     0.27810678041104664,
+     0.33909382727934584
+    ]
+   }
+  },
+  {
+   "error": "missed_win",
+   "group": "диагональ",
+   "threats_shaped_mlp": {
+    "n": 436,
+    "errors": 151,
+    "rate": 0.3463302752293578,
+    "ci": [
+     0.2992919339429507,
+     0.39177781677781676
+    ]
+   },
+   "baseline_dqn": {
+    "n": 282,
+    "errors": 194,
+    "rate": 0.6879432624113475,
+    "ci": [
+     0.6319280459709933,
+     0.735517452541335
+    ]
+   }
+  },
+  {
+   "error": "missed_win",
+   "group": "несколько",
+   "threats_shaped_mlp": {
+    "n": 16,
+    "errors": 1,
+    "rate": 0.0625,
+    "ci": [
+     0.0,
+     0.1875
+    ]
+   },
+   "baseline_dqn": {
+    "n": 25,
+    "errors": 9,
+    "rate": 0.36,
+    "ci": [
+     0.16666666666666666,
+     0.5601666666666666
+    ]
+   }
+  },
+  {
+   "error": "missed_win",
+   "group": "край (0, 6)",
+   "threats_shaped_mlp": {
+    "n": 624,
+    "errors": 64,
+    "rate": 0.10256410256410256,
+    "ci": [
+     0.07740694789081887,
+     0.12995245641838352
+    ]
+   },
+   "baseline_dqn": {
+    "n": 558,
+    "errors": 146,
+    "rate": 0.2616487455197133,
+    "ci": [
+     0.2118238291152686,
+     0.30652646974885844
+    ]
+   }
+  },
+  {
+   "error": "missed_win",
+   "group": "у края (1, 5)",
+   "threats_shaped_mlp": {
+    "n": 938,
+    "errors": 97,
+    "rate": 0.10341151385927505,
+    "ci": [
+     0.08180619697443198,
+     0.1257957542904788
+    ]
+   },
+   "baseline_dqn": {
+    "n": 1007,
+    "errors": 346,
+    "rate": 0.3435948361469712,
+    "ci": [
+     0.30657811238029303,
+     0.37941892919997067
+    ]
+   }
+  },
+  {
+   "error": "missed_win",
+   "group": "центр (2–4)",
+   "threats_shaped_mlp": {
+    "n": 1466,
+    "errors": 153,
+    "rate": 0.1043656207366985,
+    "ci": [
+     0.08614600123786578,
+     0.12313182848897135
+    ]
+   },
+   "baseline_dqn": {
+    "n": 1643,
+    "errors": 429,
+    "rate": 0.26110772976262936,
+    "ci": [
+     0.23228509425145538,
+     0.28977215686688634
+    ]
+   }
+  }
+ ],
+ "slice_opponent_errors": [
+  {
+   "error": "missed_win",
+   "opponent": "random",
+   "threats_shaped_mlp": {
+    "n": 2028,
+    "errors": 95,
+    "rate": 0.04684418145956608,
+    "ci": [
+     0.03496459855671039,
+     0.06028269702581486
+    ]
+   },
+   "baseline_dqn": {
+    "n": 2393,
+    "errors": 571,
+    "rate": 0.23861262014208107,
+    "ci": [
+     0.21112910189982728,
+     0.26521300597213004
+    ]
+   }
+  },
+  {
+   "error": "missed_win",
+   "opponent": "tactical",
+   "threats_shaped_mlp": {
+    "n": 762,
+    "errors": 175,
+    "rate": 0.22965879265091863,
+    "ci": [
+     0.19547720006308425,
+     0.26070323561152864
+    ]
+   },
+   "baseline_dqn": {
+    "n": 642,
+    "errors": 264,
+    "rate": 0.411214953271028,
+    "ci": [
+     0.3670417795192415,
+     0.4531893450827502
+    ]
+   }
+  },
+  {
+   "error": "missed_win",
+   "opponent": "lookahead",
+   "threats_shaped_mlp": {
+    "n": 9,
+    "errors": 0,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "baseline_dqn": {
+    "n": 2,
+    "errors": 0,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "error": "missed_win",
+   "opponent": "kaggle_negamax",
+   "threats_shaped_mlp": {
+    "n": 229,
+    "errors": 44,
+    "rate": 0.19213973799126638,
+    "ci": [
+     0.14284126984126982,
+     0.24269494945754802
+    ]
+   },
+   "baseline_dqn": {
+    "n": 171,
+    "errors": 86,
+    "rate": 0.5029239766081871,
+    "ci": [
+     0.4216791695082216,
+     0.5775401069518716
+    ]
+   }
+  },
+  {
+   "error": "missed_block",
+   "opponent": "random",
+   "threats_shaped_mlp": {
+    "n": 490,
+    "errors": 181,
+    "rate": 0.3693877551020408,
+    "ci": [
+     0.320751881120732,
+     0.41867302955665026
+    ]
+   },
+   "baseline_dqn": {
+    "n": 555,
+    "errors": 458,
+    "rate": 0.8252252252252252,
+    "ci": [
+     0.7922716965435809,
+     0.8553645186335403
+    ]
+   }
+  },
+  {
+   "error": "missed_block",
+   "opponent": "tactical",
+   "threats_shaped_mlp": {
+    "n": 1804,
+    "errors": 909,
+    "rate": 0.503880266075388,
+    "ci": [
+     0.48273502786035466,
+     0.5231225349421944
+    ]
+   },
+   "baseline_dqn": {
+    "n": 1485,
+    "errors": 1261,
+    "rate": 0.8491582491582491,
+    "ci": [
+     0.8318740604847676,
+     0.8672268895936066
+    ]
+   }
+  },
+  {
+   "error": "missed_block",
+   "opponent": "lookahead",
+   "threats_shaped_mlp": {
+    "n": 1936,
+    "errors": 921,
+    "rate": 0.4757231404958678,
+    "ci": [
+     0.4568178340814274,
+     0.4953007171454969
+    ]
+   },
+   "baseline_dqn": {
+    "n": 1494,
+    "errors": 1326,
+    "rate": 0.8875502008032129,
+    "ci": [
+     0.8719628295725174,
+     0.9022252191503709
+    ]
+   }
+  },
+  {
+   "error": "missed_block",
+   "opponent": "kaggle_negamax",
+   "threats_shaped_mlp": {
+    "n": 2751,
+    "errors": 1408,
+    "rate": 0.5118138858596873,
+    "ci": [
+     0.49676809299089913,
+     0.5277476620279604
+    ]
+   },
+   "baseline_dqn": {
+    "n": 2020,
+    "errors": 1731,
+    "rate": 0.8569306930693069,
+    "ci": [
+     0.841327563493135,
+     0.8734988631510565
+    ]
+   }
+  },
+  {
+   "error": "blunder",
+   "opponent": "random",
+   "threats_shaped_mlp": {
+    "n": 143,
+    "errors": 33,
+    "rate": 0.23076923076923078,
+    "ci": [
+     0.16363042186571597,
+     0.30470390028625954
+    ]
+   },
+   "baseline_dqn": {
+    "n": 93,
+    "errors": 12,
+    "rate": 0.12903225806451613,
+    "ci": [
+     0.06856011635423401,
+     0.20653110944527736
+    ]
+   }
+  },
+  {
+   "error": "blunder",
+   "opponent": "tactical",
+   "threats_shaped_mlp": {
+    "n": 976,
+    "errors": 252,
+    "rate": 0.2581967213114754,
+    "ci": [
+     0.2300172714574676,
+     0.2858750725232016
+    ]
+   },
+   "baseline_dqn": {
+    "n": 775,
+    "errors": 171,
+    "rate": 0.22064516129032258,
+    "ci": [
+     0.19342130978337213,
+     0.24772595143329904
+    ]
+   }
+  },
+  {
+   "error": "blunder",
+   "opponent": "lookahead",
+   "threats_shaped_mlp": {
+    "n": 1561,
+    "errors": 385,
+    "rate": 0.24663677130044842,
+    "ci": [
+     0.22584848513515218,
+     0.2692350865939705
+    ]
+   },
+   "baseline_dqn": {
+    "n": 939,
+    "errors": 217,
+    "rate": 0.23109691160809373,
+    "ci": [
+     0.20264219514005127,
+     0.2600670345263653
+    ]
+   }
+  },
+  {
+   "error": "blunder",
+   "opponent": "kaggle_negamax",
+   "threats_shaped_mlp": {
+    "n": 236,
+    "errors": 87,
+    "rate": 0.3686440677966102,
+    "ci": [
+     0.31145062136435747,
+     0.4375
+    ]
+   },
+   "baseline_dqn": {
+    "n": 144,
+    "errors": 48,
+    "rate": 0.3333333333333333,
+    "ci": [
+     0.2645161290322581,
+     0.41134751773049644
+    ]
+   }
+  }
+ ],
+ "R1": {
+  "seeds": {
+   "old_mean": 0.342375,
+   "old_std": 0.009521255005250081,
+   "new_mean": 0.3446875,
+   "new_std": 0.006319921380048987,
+   "all_mean": 0.34353125,
+   "all_std": 0.007715438729694292,
+   "all_min": 0.33093750000000005,
+   "all_max": 0.356875,
+   "all_ci95": [
+    0.33334296874999997,
+    0.35303125
+   ],
+   "baseline_max": 0.29468750000000005,
+   "baseline_mean": 0.28674999999999995,
+   "n_above_baseline_max": 10,
+   "per_seed": {
+    "0": {
+     "arm": "threats_shaped_mlp",
+     "macro": 0.33875,
+     "per_opponent": {
+      "random": 0.9725,
+      "tactical": 0.28,
+      "lookahead": 0.0075,
+      "kaggle_negamax": 0.095
+     },
+     "val": 0.6525,
+     "best_episode": 48000,
+     "missed_block": 0.4770965468639887,
+     "missed_win": 0.09395973154362416,
+     "blunder": 0.2756183745583039
+    },
+    "1": {
+     "arm": "threats_shaped_mlp",
+     "macro": 0.3446875,
+     "per_opponent": {
+      "random": 0.965,
+      "tactical": 0.3075,
+      "lookahead": 0.0,
+      "kaggle_negamax": 0.10625
+     },
+     "val": 0.65375,
+     "best_episode": 47000,
+     "missed_block": 0.5109078114004222,
+     "missed_win": 0.08542713567839195,
+     "blunder": 0.2495446265938069
+    },
+    "2": {
+     "arm": "threats_shaped_mlp",
+     "macro": 0.33093750000000005,
+     "per_opponent": {
+      "random": 0.9475,
+      "tactical": 0.2775,
+      "lookahead": 0.0075,
+      "kaggle_negamax": 0.09125
+     },
+     "val": 0.655,
+     "best_episode": 42000,
+     "missed_block": 0.5032211882605584,
+     "missed_win": 0.11016949152542373,
+     "blunder": 0.25902668759811615
+    },
+    "3": {
+     "arm": "threats_shaped_mlp",
+     "macro": 0.34062499999999996,
+     "per_opponent": {
+      "random": 0.97,
+      "tactical": 0.295,
+      "lookahead": 0.0,
+      "kaggle_negamax": 0.0975
+     },
+     "val": 0.6575,
+     "best_episode": 39000,
+     "missed_block": 0.4869109947643979,
+     "missed_win": 0.1288244766505636,
+     "blunder": 0.24610051993067592
+    },
+    "4": {
+     "arm": "threats_shaped_mlp",
+     "macro": 0.356875,
+     "per_opponent": {
+      "random": 0.9775,
+      "tactical": 0.32625,
+      "lookahead": 0.0075,
+      "kaggle_negamax": 0.11625
+     },
+     "val": 0.66625,
+     "best_episode": 58000,
+     "missed_block": 0.4705046197583511,
+     "missed_win": 0.09935897435897435,
+     "blunder": 0.2674616695059625
+    },
+    "5": {
+     "arm": "hw3_seeds5_9",
+     "macro": 0.349375,
+     "per_opponent": {
+      "random": 0.965,
+      "tactical": 0.2975,
+      "lookahead": 0.0075,
+      "kaggle_negamax": 0.1275
+     },
+     "val": 0.66625,
+     "best_episode": 57000,
+     "missed_block": 0.4961779013203614,
+     "missed_win": 0.09609120521172639,
+     "blunder": 0.3289760348583878
+    },
+    "6": {
+     "arm": "hw3_seeds5_9",
+     "macro": 0.33749999999999997,
+     "per_opponent": {
+      "random": 0.97,
+      "tactical": 0.2825,
+      "lookahead": 0.0,
+      "kaggle_negamax": 0.0975
+     },
+     "val": 0.6487499999999999,
+     "best_episode": 44000,
+     "missed_block": 0.4859154929577465,
+     "missed_win": 0.08717948717948718,
+     "blunder": 0.22529069767441862
+    },
+    "7": {
+     "arm": "hw3_seeds5_9",
+     "macro": 0.344375,
+     "per_opponent": {
+      "random": 0.9625,
+      "tactical": 0.275,
+      "lookahead": 0.005,
+      "kaggle_negamax": 0.135
+     },
+     "val": 0.6725,
+     "best_episode": 60000,
+     "missed_block": 0.4624033731553057,
+     "missed_win": 0.10231023102310231,
+     "blunder": 0.33433734939759036
+    },
+    "8": {
+     "arm": "hw3_seeds5_9",
+     "macro": 0.3396875,
+     "per_opponent": {
+      "random": 0.965,
+      "tactical": 0.2875,
+      "lookahead": 0.01,
+      "kaggle_negamax": 0.09625
+     },
+     "val": 0.67125,
+     "best_episode": 53000,
+     "missed_block": 0.4996505939902166,
+     "missed_win": 0.08361774744027303,
+     "blunder": 0.29766536964980544
+    },
+    "9": {
+     "arm": "hw3_seeds5_9",
+     "macro": 0.35250000000000004,
+     "per_opponent": {
+      "random": 0.975,
+      "tactical": 0.2925,
+      "lookahead": 0.0175,
+      "kaggle_negamax": 0.125
+     },
+     "val": 0.63625,
+     "best_episode": 58000,
+     "missed_block": 0.4663359319631467,
+     "missed_win": 0.1056,
+     "blunder": 0.3042168674698795
+    }
+   }
+  },
+  "eval_sets": {
+   "sets": [
+    4000,
+    5000,
+    6000,
+    7000,
+    8000,
+    9000
+   ],
+   "matrix": {
+    "threats_shaped_mlp": [
+     [
+      0.353125,
+      0.33875,
+      0.34249999999999997,
+      0.3521875,
+      0.35656249999999995,
+      0.3665625
+     ],
+     [
+      0.341875,
+      0.3446875,
+      0.34500000000000003,
+      0.341875,
+      0.3415625,
+      0.34750000000000003
+     ],
+     [
+      0.34,
+      0.33093750000000005,
+      0.33749999999999997,
+      0.335625,
+      0.319375,
+      0.33874999999999994
+     ],
+     [
+      0.335625,
+      0.34062499999999996,
+      0.3459375,
+      0.3315625,
+      0.34281249999999996,
+      0.34312499999999996
+     ],
+     [
+      0.35375,
+      0.356875,
+      0.3528125,
+      0.36531250000000004,
+      0.358125,
+      0.3559375
+     ]
+    ],
+    "baseline_dqn": [
+     [
+      0.2846875,
+      0.29312499999999997,
+      0.29375,
+      0.29062499999999997,
+      0.2921875,
+      0.29500000000000004
+     ],
+     [
+      0.28843749999999996,
+      0.2884375,
+      0.2915625,
+      0.28531249999999997,
+      0.291875,
+      0.300625
+     ],
+     [
+      0.2984375,
+      0.29468750000000005,
+      0.301875,
+      0.2859375,
+      0.3034375,
+      0.30031250000000004
+     ],
+     [
+      0.2734375,
+      0.28125,
+      0.2853125,
+      0.274375,
+      0.2703125,
+      0.28625
+     ],
+     [
+      0.27874999999999994,
+      0.27625,
+      0.29531250000000003,
+      0.2825,
+      0.2778125,
+      0.2775
+     ]
+    ]
+   },
+   "std_over_sets_within_model": {
+    "threats_shaped_mlp": 0.005977603903703226,
+    "baseline_dqn": 0.0058403672259032275
+   },
+   "std_over_models_within_set": {
+    "threats_shaped_mlp": 0.01058100723114005,
+    "baseline_dqn": 0.008739061963441661
+   },
+   "diffs": {
+    "4000": {
+     "mean": 0.060125000000000005,
+     "std": 0.013075800644702413,
+     "per_seed": [
+      0.0684375,
+      0.05343750000000001,
+      0.041562499999999995,
+      0.0621875,
+      0.07500000000000001
+     ],
+     "ci95": [
+      0.0456875,
+      0.0755
+     ],
+     "same_openings": true
+    },
+    "5000": {
+     "mean": 0.055624999999999994,
+     "std": 0.016694637986491352,
+     "per_seed": [
+      0.045625,
+      0.05625,
+      0.03625,
+      0.05937499999999999,
+      0.080625
+     ],
+     "ci95": [
+      0.039125,
+      0.0721875
+     ],
+     "same_openings": true
+    },
+    "6000": {
+     "mean": 0.0511875,
+     "std": 0.009773809070674542,
+     "per_seed": [
+      0.04875,
+      0.053437500000000006,
+      0.035625000000000004,
+      0.060625,
+      0.0575
+     ],
+     "ci95": [
+      0.037870312499999996,
+      0.0640625
+     ],
+     "same_openings": true
+    },
+    "7000": {
+     "mean": 0.0615625,
+     "std": 0.012616643273866466,
+     "per_seed": [
+      0.06156249999999999,
+      0.0565625,
+      0.0496875,
+      0.0571875,
+      0.0828125
+     ],
+     "ci95": [
+      0.0484359375,
+      0.0768765625
+     ],
+     "same_openings": true
+    },
+    "8000": {
+     "mean": 0.0565625,
+     "std": 0.025380887555895282,
+     "per_seed": [
+      0.06437499999999999,
+      0.049687499999999996,
+      0.0159375,
+      0.07250000000000001,
+      0.08031250000000001
+     ],
+     "ci95": [
+      0.032746875,
+      0.07800312499999998
+     ],
+     "same_openings": true
+    },
+    "9000": {
+     "mean": 0.058437499999999996,
+     "std": 0.01664630918176759,
+     "per_seed": [
+      0.0715625,
+      0.04687500000000001,
+      0.0384375,
+      0.056874999999999995,
+      0.0784375
+     ],
+     "ci95": [
+      0.042309374999999996,
+      0.0751890625
+     ],
+     "same_openings": true
+    }
+   }
+  }
+ },
+ "R2": {
+  "threats_shaped_mlp|all": [
+   {
+    "sigma": 0.0,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.33875,
+      0.3446875,
+      0.33093750000000005,
+      0.34062499999999996,
+      0.356875
+     ],
+     "macro_mean": 0.342375,
+     "macro_std": 0.009521255005250081,
+     "macro_ci95": [
+      0.3295625,
+      0.35524999999999995
+     ],
+     "per_opponent": {
+      "random": 0.9664999999999999,
+      "tactical": 0.29724999999999996,
+      "lookahead": 0.0045,
+      "kaggle_negamax": 0.10124999999999999
+     },
+     "missed_win": 0.1036988110964333,
+     "missed_block": 0.4897579143389199,
+     "blunder": 0.25960219478737995,
+     "n_win_opps": 3028,
+     "n_missed_wins": 314,
+     "n_block_opps": 6981,
+     "n_missed_blocks": 3419,
+     "n_safe_opps": 2916,
+     "n_blunders": 757
+    },
+    "diff_vs_clean": null
+   },
+   {
+    "sigma": 0.05,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.305,
+      0.315,
+      0.2896875,
+      0.3075,
+      0.305
+     ],
+     "macro_mean": 0.3044375,
+     "macro_std": 0.009207885547181834,
+     "macro_ci95": [
+      0.2929984375,
+      0.3155015625
+     ],
+     "per_opponent": {
+      "random": 0.9339999999999999,
+      "tactical": 0.194,
+      "lookahead": 0.002,
+      "kaggle_negamax": 0.08775000000000001
+     },
+     "missed_win": 0.16313779937521694,
+     "missed_block": 0.5211528291909043,
+     "blunder": 0.27984471044969267,
+     "n_win_opps": 2881,
+     "n_missed_wins": 470,
+     "n_block_opps": 7564,
+     "n_missed_blocks": 3942,
+     "n_safe_opps": 3091,
+     "n_blunders": 865
+    },
+    "diff_vs_clean": {
+     "mean": -0.0379375,
+     "std": 0.00885980212815162,
+     "per_seed": [
+      -0.03375,
+      -0.029687500000000002,
+      -0.04125,
+      -0.033125,
+      -0.051875
+     ],
+     "ci95": [
+      -0.0513140625,
+      -0.024248437500000004
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "sigma": 0.1,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.275625,
+      0.273125,
+      0.265625,
+      0.271875,
+      0.27499999999999997
+     ],
+     "macro_mean": 0.27225,
+     "macro_std": 0.003992179855667825,
+     "macro_ci95": [
+      0.263371875,
+      0.2815
+     ],
+     "per_opponent": {
+      "random": 0.87775,
+      "tactical": 0.13574999999999998,
+      "lookahead": 0.001,
+      "kaggle_negamax": 0.0745
+     },
+     "missed_win": 0.25225537820957666,
+     "missed_block": 0.601357525127268,
+     "blunder": 0.26339915373765865,
+     "n_win_opps": 2882,
+     "n_missed_wins": 727,
+     "n_block_opps": 7661,
+     "n_missed_blocks": 4607,
+     "n_safe_opps": 2836,
+     "n_blunders": 747
+    },
+    "diff_vs_clean": {
+     "mean": -0.070125,
+     "std": 0.0073174395709838256,
+     "per_seed": [
+      -0.063125,
+      -0.0715625,
+      -0.0653125,
+      -0.06875,
+      -0.08187499999999999
+     ],
+     "ci95": [
+      -0.083378125,
+      -0.05687343750000001
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "sigma": 0.2,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.22749999999999998,
+      0.23625000000000002,
+      0.233125,
+      0.218125,
+      0.24031249999999998
+     ],
+     "macro_mean": 0.2310625,
+     "macro_std": 0.008613896838829677,
+     "macro_ci95": [
+      0.2198109375,
+      0.24181562499999998
+     ],
+     "per_opponent": {
+      "random": 0.78575,
+      "tactical": 0.0885,
+      "lookahead": 0.0005,
+      "kaggle_negamax": 0.0495
+     },
+     "missed_win": 0.42713882795361957,
+     "missed_block": 0.7382970400312948,
+     "blunder": 0.2533177205308353,
+     "n_win_opps": 3191,
+     "n_missed_wins": 1363,
+     "n_block_opps": 7669,
+     "n_missed_blocks": 5662,
+     "n_safe_opps": 2562,
+     "n_blunders": 649
+    },
+    "diff_vs_clean": {
+     "mean": -0.11131250000000001,
+     "std": 0.00926339823579879,
+     "per_seed": [
+      -0.11125,
+      -0.1084375,
+      -0.0978125,
+      -0.12250000000000001,
+      -0.11656250000000001
+     ],
+     "ci95": [
+      -0.1260625,
+      -0.09618437500000002
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "sigma": 0.3,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.20906249999999998,
+      0.2184375,
+      0.21625,
+      0.17875,
+      0.2078125
+     ],
+     "macro_mean": 0.20606249999999998,
+     "macro_std": 0.015929225793333463,
+     "macro_ci95": [
+      0.1899375,
+      0.22049999999999997
+     ],
+     "per_opponent": {
+      "random": 0.713,
+      "tactical": 0.0675,
+      "lookahead": 0.0,
+      "kaggle_negamax": 0.04375
+     },
+     "missed_win": 0.5510878545855137,
+     "missed_block": 0.7904339893131761,
+     "blunder": 0.23622336517266715,
+     "n_win_opps": 3631,
+     "n_missed_wins": 2001,
+     "n_block_opps": 7673,
+     "n_missed_blocks": 6065,
+     "n_safe_opps": 2722,
+     "n_blunders": 643
+    },
+    "diff_vs_clean": {
+     "mean": -0.1363125,
+     "std": 0.018899663108769962,
+     "per_seed": [
+      -0.12968749999999998,
+      -0.12625,
+      -0.1146875,
+      -0.16187500000000002,
+      -0.1490625
+     ],
+     "ci95": [
+      -0.15518749999999998,
+      -0.1161234375
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "sigma": 0.5,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.17281249999999998,
+      0.1940625,
+      0.1878125,
+      0.1696875,
+      0.1825
+     ],
+     "macro_mean": 0.181375,
+     "macro_std": 0.010168502225008367,
+     "macro_ci95": [
+      0.16956093749999998,
+      0.19375156249999997
+     ],
+     "per_opponent": {
+      "random": 0.641,
+      "tactical": 0.047,
+      "lookahead": 0.00025,
+      "kaggle_negamax": 0.03725
+     },
+     "missed_win": 0.6607732201791607,
+     "missed_block": 0.8205482897384306,
+     "blunder": 0.2145690587811035,
+     "n_win_opps": 4242,
+     "n_missed_wins": 2803,
+     "n_block_opps": 7952,
+     "n_missed_blocks": 6525,
+     "n_safe_opps": 2773,
+     "n_blunders": 595
+    },
+    "diff_vs_clean": {
+     "mean": -0.16099999999999998,
+     "std": 0.01350166367063703,
+     "per_seed": [
+      -0.1659375,
+      -0.150625,
+      -0.143125,
+      -0.17093750000000002,
+      -0.17437499999999997
+     ],
+     "ci95": [
+      -0.17781249999999998,
+      -0.1429984375
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "sigma": 1.0,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.1425,
+      0.1684375,
+      0.16249999999999998,
+      0.13343750000000001,
+      0.15531250000000002
+     ],
+     "macro_mean": 0.1524375,
+     "macro_std": 0.014363786387126473,
+     "macro_ci95": [
+      0.137059375,
+      0.16624999999999998
+     ],
+     "per_opponent": {
+      "random": 0.54325,
+      "tactical": 0.034999999999999996,
+      "lookahead": 0.0,
+      "kaggle_negamax": 0.0315
+     },
+     "missed_win": 0.7431623931623932,
+     "missed_block": 0.839144025006011,
+     "blunder": 0.20730357801549243,
+     "n_win_opps": 4680,
+     "n_missed_wins": 3478,
+     "n_block_opps": 8318,
+     "n_missed_blocks": 6980,
+     "n_safe_opps": 2711,
+     "n_blunders": 562
+    },
+    "diff_vs_clean": {
+     "mean": -0.18993749999999998,
+     "std": 0.016749242053746782,
+     "per_seed": [
+      -0.19624999999999998,
+      -0.17625000000000002,
+      -0.1684375,
+      -0.2071875,
+      -0.20156249999999998
+     ],
+     "ci95": [
+      -0.20863125000000002,
+      -0.17061875000000007
+     ],
+     "same_openings": true
+    }
+   }
+  ],
+  "threats_shaped_mlp|pieces": [
+   {
+    "sigma": 0.0,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.33875,
+      0.3446875,
+      0.33093750000000005,
+      0.34062499999999996,
+      0.356875
+     ],
+     "macro_mean": 0.342375,
+     "macro_std": 0.009521255005250081,
+     "macro_ci95": [
+      0.3295625,
+      0.35524999999999995
+     ],
+     "per_opponent": {
+      "random": 0.9664999999999999,
+      "tactical": 0.29724999999999996,
+      "lookahead": 0.0045,
+      "kaggle_negamax": 0.10124999999999999
+     },
+     "missed_win": 0.1036988110964333,
+     "missed_block": 0.4897579143389199,
+     "blunder": 0.25960219478737995,
+     "n_win_opps": 3028,
+     "n_missed_wins": 314,
+     "n_block_opps": 6981,
+     "n_missed_blocks": 3419,
+     "n_safe_opps": 2916,
+     "n_blunders": 757
+    },
+    "diff_vs_clean": null
+   },
+   {
+    "sigma": 0.05,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.3290625,
+      0.3346875,
+      0.3128125,
+      0.32437499999999997,
+      0.32718749999999996
+     ],
+     "macro_mean": 0.32562499999999994,
+     "macro_std": 0.008094896154367894,
+     "macro_ci95": [
+      0.31475000000000003,
+      0.3361890625
+     ],
+     "per_opponent": {
+      "random": 0.959,
+      "tactical": 0.24225,
+      "lookahead": 0.0025,
+      "kaggle_negamax": 0.09875
+     },
+     "missed_win": 0.1267366994239241,
+     "missed_block": 0.4971272229822161,
+     "blunder": 0.28338870431893687,
+     "n_win_opps": 2951,
+     "n_missed_wins": 374,
+     "n_block_opps": 7310,
+     "n_missed_blocks": 3634,
+     "n_safe_opps": 3010,
+     "n_blunders": 853
+    },
+    "diff_vs_clean": {
+     "mean": -0.01675,
+     "std": 0.008138810378366116,
+     "per_seed": [
+      -0.009687500000000002,
+      -0.01,
+      -0.018125000000000002,
+      -0.01625,
+      -0.0296875
+     ],
+     "ci95": [
+      -0.0296890625,
+      -0.003996875000000017
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "sigma": 0.1,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.30093749999999997,
+      0.29843749999999997,
+      0.300625,
+      0.2934375,
+      0.3153125
+     ],
+     "macro_mean": 0.30175,
+     "macro_std": 0.008153795128650216,
+     "macro_ci95": [
+      0.291496875,
+      0.31293906250000003
+     ],
+     "per_opponent": {
+      "random": 0.931,
+      "tactical": 0.19075,
+      "lookahead": 0.002,
+      "kaggle_negamax": 0.08324999999999999
+     },
+     "missed_win": 0.1386676321506155,
+     "missed_block": 0.517749934742887,
+     "blunder": 0.27984215718513644,
+     "n_win_opps": 2762,
+     "n_missed_wins": 383,
+     "n_block_opps": 7662,
+     "n_missed_blocks": 3967,
+     "n_safe_opps": 3041,
+     "n_blunders": 851
+    },
+    "diff_vs_clean": {
+     "mean": -0.040625,
+     "std": 0.0068891899015776905,
+     "per_seed": [
+      -0.0378125,
+      -0.04625,
+      -0.0303125,
+      -0.04718750000000001,
+      -0.0415625
+     ],
+     "ci95": [
+      -0.0537515625,
+      -0.027060937500000007
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "sigma": 0.2,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.2671875,
+      0.28468750000000004,
+      0.26749999999999996,
+      0.2703125,
+      0.2865625
+     ],
+     "macro_mean": 0.27525000000000005,
+     "macro_std": 0.009571890813731642,
+     "macro_ci95": [
+      0.264125,
+      0.287690625
+     ],
+     "per_opponent": {
+      "random": 0.8792500000000001,
+      "tactical": 0.14125,
+      "lookahead": 0.001,
+      "kaggle_negamax": 0.0795
+     },
+     "missed_win": 0.22479515496971855,
+     "missed_block": 0.6040268456375839,
+     "blunder": 0.2955024595924104,
+     "n_win_opps": 2807,
+     "n_missed_wins": 631,
+     "n_block_opps": 7599,
+     "n_missed_blocks": 4590,
+     "n_safe_opps": 2846,
+     "n_blunders": 841
+    },
+    "diff_vs_clean": {
+     "mean": -0.06712499999999999,
+     "std": 0.0051082041854256365,
+     "per_seed": [
+      -0.07156249999999999,
+      -0.06,
+      -0.0634375,
+      -0.0703125,
+      -0.0703125
+     ],
+     "ci95": [
+      -0.080815625,
+      -0.053435937500000016
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "sigma": 0.3,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.24968749999999998,
+      0.2628125,
+      0.2534375,
+      0.22843750000000002,
+      0.2484375
+     ],
+     "macro_mean": 0.24856250000000002,
+     "macro_std": 0.012580987640086125,
+     "macro_ci95": [
+      0.23531249999999998,
+      0.2615625
+     ],
+     "per_opponent": {
+      "random": 0.826,
+      "tactical": 0.11875,
+      "lookahead": 0.0005,
+      "kaggle_negamax": 0.049
+     },
+     "missed_win": 0.33692722371967654,
+     "missed_block": 0.6850886339937435,
+     "blunder": 0.27639751552795033,
+     "n_win_opps": 2968,
+     "n_missed_wins": 1000,
+     "n_block_opps": 7672,
+     "n_missed_blocks": 5256,
+     "n_safe_opps": 2576,
+     "n_blunders": 712
+    },
+    "diff_vs_clean": {
+     "mean": -0.0938125,
+     "std": 0.015673985712798138,
+     "per_seed": [
+      -0.0890625,
+      -0.08187500000000002,
+      -0.07749999999999999,
+      -0.1121875,
+      -0.10843750000000002
+     ],
+     "ci95": [
+      -0.111375,
+      -0.0759359375
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "sigma": 0.5,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.21468749999999998,
+      0.225625,
+      0.225,
+      0.1984375,
+      0.214375
+     ],
+     "macro_mean": 0.215625,
+     "macro_std": 0.011019779801565913,
+     "macro_ci95": [
+      0.20349687500000002,
+      0.22731718749999993
+     ],
+     "per_opponent": {
+      "random": 0.74175,
+      "tactical": 0.07849999999999999,
+      "lookahead": 0.0005,
+      "kaggle_negamax": 0.041749999999999995
+     },
+     "missed_win": 0.5096347425941904,
+     "missed_block": 0.7638617090671885,
+     "blunder": 0.24256120527306968,
+     "n_win_opps": 3477,
+     "n_missed_wins": 1772,
+     "n_block_opps": 7665,
+     "n_missed_blocks": 5855,
+     "n_safe_opps": 2655,
+     "n_blunders": 644
+    },
+    "diff_vs_clean": {
+     "mean": -0.12675,
+     "std": 0.01569919882509933,
+     "per_seed": [
+      -0.12406250000000002,
+      -0.1190625,
+      -0.1059375,
+      -0.14218750000000002,
+      -0.14250000000000002
+     ],
+     "ci95": [
+      -0.14456718749999997,
+      -0.1092484375
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "sigma": 1.0,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.175,
+      0.18312499999999998,
+      0.17875,
+      0.17375000000000002,
+      0.1640625
+     ],
+     "macro_mean": 0.17493750000000002,
+     "macro_std": 0.007093130479555547,
+     "macro_ci95": [
+      0.16425,
+      0.1855
+     ],
+     "per_opponent": {
+      "random": 0.616,
+      "tactical": 0.04725,
+      "lookahead": 0.0,
+      "kaggle_negamax": 0.0365
+     },
+     "missed_win": 0.6610376896720509,
+     "missed_block": 0.8176330021380959,
+     "blunder": 0.22806308127780026,
+     "n_win_opps": 4086,
+     "n_missed_wins": 2701,
+     "n_block_opps": 7951,
+     "n_missed_blocks": 6501,
+     "n_safe_opps": 2473,
+     "n_blunders": 564
+    },
+    "diff_vs_clean": {
+     "mean": -0.1674375,
+     "std": 0.01520594301991824,
+     "per_seed": [
+      -0.16375,
+      -0.16156249999999997,
+      -0.15218749999999998,
+      -0.166875,
+      -0.1928125
+     ],
+     "ci95": [
+      -0.1856296875,
+      -0.1499359375
+     ],
+     "same_openings": true
+    }
+   }
+  ],
+  "threats_shaped_mlp|threats": [
+   {
+    "sigma": 0.0,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.33875,
+      0.3446875,
+      0.33093750000000005,
+      0.34062499999999996,
+      0.356875
+     ],
+     "macro_mean": 0.342375,
+     "macro_std": 0.009521255005250081,
+     "macro_ci95": [
+      0.3295625,
+      0.35524999999999995
+     ],
+     "per_opponent": {
+      "random": 0.9664999999999999,
+      "tactical": 0.29724999999999996,
+      "lookahead": 0.0045,
+      "kaggle_negamax": 0.10124999999999999
+     },
+     "missed_win": 0.1036988110964333,
+     "missed_block": 0.4897579143389199,
+     "blunder": 0.25960219478737995,
+     "n_win_opps": 3028,
+     "n_missed_wins": 314,
+     "n_block_opps": 6981,
+     "n_missed_blocks": 3419,
+     "n_safe_opps": 2916,
+     "n_blunders": 757
+    },
+    "diff_vs_clean": null
+   },
+   {
+    "sigma": 0.05,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.3009375,
+      0.3246875,
+      0.3075,
+      0.3228125,
+      0.3265625
+     ],
+     "macro_mean": 0.3165,
+     "macro_std": 0.0115252779250654,
+     "macro_ci95": [
+      0.3040578125,
+      0.32906406250000003
+     ],
+     "per_opponent": {
+      "random": 0.9324999999999999,
+      "tactical": 0.236,
+      "lookahead": 0.002,
+      "kaggle_negamax": 0.0955
+     },
+     "missed_win": 0.15509103169251517,
+     "missed_block": 0.5120064034151548,
+     "blunder": 0.27644710578842313,
+     "n_win_opps": 2966,
+     "n_missed_wins": 460,
+     "n_block_opps": 7496,
+     "n_missed_blocks": 3838,
+     "n_safe_opps": 3006,
+     "n_blunders": 831
+    },
+    "diff_vs_clean": {
+     "mean": -0.025875000000000002,
+     "std": 0.008180101619173201,
+     "per_seed": [
+      -0.037812500000000006,
+      -0.020000000000000004,
+      -0.023437500000000003,
+      -0.017812500000000002,
+      -0.0303125
+     ],
+     "ci95": [
+      -0.039440625,
+      -0.012684375000000017
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "sigma": 0.1,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.27281249999999996,
+      0.28718750000000004,
+      0.275625,
+      0.265625,
+      0.2875
+     ],
+     "macro_mean": 0.27775,
+     "macro_std": 0.00948734766017353,
+     "macro_ci95": [
+      0.26668749999999997,
+      0.28925
+     ],
+     "per_opponent": {
+      "random": 0.8805,
+      "tactical": 0.15550000000000003,
+      "lookahead": 0.002,
+      "kaggle_negamax": 0.073
+     },
+     "missed_win": 0.22009229676961306,
+     "missed_block": 0.5917013527575442,
+     "blunder": 0.2743964637878273,
+     "n_win_opps": 2817,
+     "n_missed_wins": 620,
+     "n_block_opps": 7688,
+     "n_missed_blocks": 4549,
+     "n_safe_opps": 2941,
+     "n_blunders": 807
+    },
+    "diff_vs_clean": {
+     "mean": -0.064625,
+     "std": 0.00820691876559041,
+     "per_seed": [
+      -0.0659375,
+      -0.057499999999999996,
+      -0.0553125,
+      -0.075,
+      -0.069375
+     ],
+     "ci95": [
+      -0.0787515625,
+      -0.050498437500000014
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "sigma": 0.2,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.24,
+      0.24,
+      0.234375,
+      0.230625,
+      0.23625000000000002
+     ],
+     "macro_mean": 0.23625,
+     "macro_std": 0.003977475644174327,
+     "macro_ci95": [
+      0.226875,
+      0.24506250000000002
+     ],
+     "per_opponent": {
+      "random": 0.7925000000000001,
+      "tactical": 0.10124999999999999,
+      "lookahead": 0.0005,
+      "kaggle_negamax": 0.05075
+     },
+     "missed_win": 0.4126884422110553,
+     "missed_block": 0.7151071615263983,
+     "blunder": 0.26735711545838126,
+     "n_win_opps": 3184,
+     "n_missed_wins": 1314,
+     "n_block_opps": 7652,
+     "n_missed_blocks": 5472,
+     "n_safe_opps": 2607,
+     "n_blunders": 697
+    },
+    "diff_vs_clean": {
+     "mean": -0.106125,
+     "std": 0.009658727433000685,
+     "per_seed": [
+      -0.09874999999999999,
+      -0.1046875,
+      -0.09656250000000001,
+      -0.11000000000000001,
+      -0.120625
+     ],
+     "ci95": [
+      -0.12062968750000001,
+      -0.0914375
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "sigma": 0.3,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.2084375,
+      0.23,
+      0.214375,
+      0.2090625,
+      0.2096875
+     ],
+     "macro_mean": 0.2143125,
+     "macro_std": 0.009077035756512147,
+     "macro_ci95": [
+      0.20318437500000003,
+      0.22562500000000002
+     ],
+     "per_opponent": {
+      "random": 0.7315,
+      "tactical": 0.07625,
+      "lookahead": 0.0015,
+      "kaggle_negamax": 0.048
+     },
+     "missed_win": 0.5247829739568748,
+     "missed_block": 0.7747570265300762,
+     "blunder": 0.2515066291683407,
+     "n_win_opps": 3571,
+     "n_missed_wins": 1874,
+     "n_block_opps": 7614,
+     "n_missed_blocks": 5899,
+     "n_safe_opps": 2489,
+     "n_blunders": 626
+    },
+    "diff_vs_clean": {
+     "mean": -0.12806250000000002,
+     "std": 0.013174015617874436,
+     "per_seed": [
+      -0.1303125,
+      -0.11468750000000001,
+      -0.11656250000000001,
+      -0.1315625,
+      -0.14718749999999997
+     ],
+     "ci95": [
+      -0.144628125,
+      -0.1116234375
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "sigma": 0.5,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.17312499999999997,
+      0.19499999999999998,
+      0.17843749999999997,
+      0.1875,
+      0.1796875
+     ],
+     "macro_mean": 0.18274999999999997,
+     "macro_std": 0.00856215783987892,
+     "macro_ci95": [
+      0.17118750000000002,
+      0.1939375
+     ],
+     "per_opponent": {
+      "random": 0.65175,
+      "tactical": 0.047749999999999994,
+      "lookahead": 0.0,
+      "kaggle_negamax": 0.0315
+     },
+     "missed_win": 0.636979427997993,
+     "missed_block": 0.8115706610021242,
+     "blunder": 0.22778424524641055,
+     "n_win_opps": 3986,
+     "n_missed_wins": 2539,
+     "n_block_opps": 8003,
+     "n_missed_blocks": 6495,
+     "n_safe_opps": 2577,
+     "n_blunders": 587
+    },
+    "diff_vs_clean": {
+     "mean": -0.159625,
+     "std": 0.011578114456810316,
+     "per_seed": [
+      -0.165625,
+      -0.1496875,
+      -0.1525,
+      -0.15312499999999998,
+      -0.1771875
+     ],
+     "ci95": [
+      -0.17593749999999997,
+      -0.14406093749999999
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "sigma": 1.0,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.1425,
+      0.16312500000000002,
+      0.181875,
+      0.168125,
+      0.155625
+     ],
+     "macro_mean": 0.16225,
+     "macro_std": 0.014614846903064027,
+     "macro_ci95": [
+      0.1469375,
+      0.17612968749999997
+     ],
+     "per_opponent": {
+      "random": 0.5835,
+      "tactical": 0.035500000000000004,
+      "lookahead": 0.0,
+      "kaggle_negamax": 0.030000000000000006
+     },
+     "missed_win": 0.7170311464546058,
+     "missed_block": 0.8364058112562569,
+     "blunder": 0.20680529300567108,
+     "n_win_opps": 4527,
+     "n_missed_wins": 3246,
+     "n_block_opps": 8191,
+     "n_missed_blocks": 6851,
+     "n_safe_opps": 2645,
+     "n_blunders": 547
+    },
+    "diff_vs_clean": {
+     "mean": -0.180125,
+     "std": 0.020804850320898738,
+     "per_seed": [
+      -0.19625,
+      -0.1815625,
+      -0.1490625,
+      -0.17250000000000001,
+      -0.20125
+     ],
+     "ci95": [
+      -0.2008171875,
+      -0.15956250000000002
+     ],
+     "same_openings": true
+    }
+   }
+  ],
+  "baseline_dqn|all": [
+   {
+    "sigma": 0.0,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.29312499999999997,
+      0.2884375,
+      0.29468750000000005,
+      0.28125,
+      0.27625
+     ],
+     "macro_mean": 0.28674999999999995,
+     "macro_std": 0.007857992547400394,
+     "macro_ci95": [
+      0.2756859375,
+      0.2979390625
+     ],
+     "per_opponent": {
+      "random": 0.9109999999999999,
+      "tactical": 0.1895,
+      "lookahead": 0.001,
+      "kaggle_negamax": 0.0455
+     },
+     "missed_win": 0.28709476309226933,
+     "missed_block": 0.859920777817789,
+     "blunder": 0.22962583290620195,
+     "n_win_opps": 3208,
+     "n_missed_wins": 921,
+     "n_block_opps": 5554,
+     "n_missed_blocks": 4776,
+     "n_safe_opps": 1951,
+     "n_blunders": 448
+    },
+    "diff_vs_clean": null
+   },
+   {
+    "sigma": 0.05,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.265625,
+      0.253125,
+      0.2759375,
+      0.26125,
+      0.2640625
+     ],
+     "macro_mean": 0.26399999999999996,
+     "macro_std": 0.008230682877197984,
+     "macro_ci95": [
+      0.2529359375,
+      0.2748140625
+     ],
+     "per_opponent": {
+      "random": 0.8855000000000001,
+      "tactical": 0.13224999999999998,
+      "lookahead": 0.001,
+      "kaggle_negamax": 0.03725
+     },
+     "missed_win": 0.3642965204236006,
+     "missed_block": 0.849799732977303,
+     "blunder": 0.21117705242334323,
+     "n_win_opps": 3305,
+     "n_missed_wins": 1204,
+     "n_block_opps": 5992,
+     "n_missed_blocks": 5092,
+     "n_safe_opps": 2022,
+     "n_blunders": 427
+    },
+    "diff_vs_clean": {
+     "mean": -0.022750000000000003,
+     "std": 0.008881269792377666,
+     "per_seed": [
+      -0.027500000000000004,
+      -0.035312500000000004,
+      -0.01875,
+      -0.02,
+      -0.012187500000000002
+     ],
+     "ci95": [
+      -0.034125,
+      -0.011062500000000001
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "sigma": 0.1,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.235625,
+      0.2221875,
+      0.2384375,
+      0.24,
+      0.22406250000000003
+     ],
+     "macro_mean": 0.2320625,
+     "macro_std": 0.008334440030679914,
+     "macro_ci95": [
+      0.2213109375,
+      0.2421890625
+     ],
+     "per_opponent": {
+      "random": 0.8160000000000001,
+      "tactical": 0.08650000000000001,
+      "lookahead": 0.0,
+      "kaggle_negamax": 0.025750000000000002
+     },
+     "missed_win": 0.4946706750478273,
+     "missed_block": 0.8589863184079602,
+     "blunder": 0.2004728132387707,
+     "n_win_opps": 3659,
+     "n_missed_wins": 1810,
+     "n_block_opps": 6432,
+     "n_missed_blocks": 5525,
+     "n_safe_opps": 2115,
+     "n_blunders": 424
+    },
+    "diff_vs_clean": {
+     "mean": -0.0546875,
+     "std": 0.009094770131784533,
+     "per_seed": [
+      -0.0575,
+      -0.06625,
+      -0.05625000000000001,
+      -0.041249999999999995,
+      -0.0521875
+     ],
+     "ci95": [
+      -0.06762812500000001,
+      -0.0424375
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "sigma": 0.2,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.1990625,
+      0.186875,
+      0.2025,
+      0.21187499999999998,
+      0.18062499999999998
+     ],
+     "macro_mean": 0.19618750000000001,
+     "macro_std": 0.012481235916366617,
+     "macro_ci95": [
+      0.18262500000000004,
+      0.2090625
+     ],
+     "per_opponent": {
+      "random": 0.7095,
+      "tactical": 0.0495,
+      "lookahead": 0.0,
+      "kaggle_negamax": 0.025750000000000002
+     },
+     "missed_win": 0.6377551020408163,
+     "missed_block": 0.8705799151343706,
+     "blunder": 0.19803439803439804,
+     "n_win_opps": 4312,
+     "n_missed_wins": 2750,
+     "n_block_opps": 7070,
+     "n_missed_blocks": 6155,
+     "n_safe_opps": 2035,
+     "n_blunders": 403
+    },
+    "diff_vs_clean": {
+     "mean": -0.0905625,
+     "std": 0.012353437654151174,
+     "per_seed": [
+      -0.09406250000000001,
+      -0.1015625,
+      -0.09218749999999999,
+      -0.06937499999999999,
+      -0.095625
+     ],
+     "ci95": [
+      -0.1046875,
+      -0.0754984375
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "sigma": 0.3,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.1778125,
+      0.16875,
+      0.1640625,
+      0.17875,
+      0.15843749999999998
+     ],
+     "macro_mean": 0.1695625,
+     "macro_std": 0.0087628254219173,
+     "macro_ci95": [
+      0.15812187500000002,
+      0.180625
+     ],
+     "per_opponent": {
+      "random": 0.61975,
+      "tactical": 0.03575,
+      "lookahead": 0.0,
+      "kaggle_negamax": 0.02275
+     },
+     "missed_win": 0.6917620137299771,
+     "missed_block": 0.8689231573444851,
+     "blunder": 0.1916083916083916,
+     "n_win_opps": 4370,
+     "n_missed_wins": 3023,
+     "n_block_opps": 7652,
+     "n_missed_blocks": 6649,
+     "n_safe_opps": 2145,
+     "n_blunders": 411
+    },
+    "diff_vs_clean": {
+     "mean": -0.1171875,
+     "std": 0.01008024444768081,
+     "per_seed": [
+      -0.1153125,
+      -0.11968749999999999,
+      -0.130625,
+      -0.10250000000000002,
+      -0.1178125
+     ],
+     "ci95": [
+      -0.1318765625,
+      -0.10268437500000002
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "sigma": 0.5,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.158125,
+      0.133125,
+      0.1409375,
+      0.160625,
+      0.1328125
+     ],
+     "macro_mean": 0.145125,
+     "macro_std": 0.013438590072064847,
+     "macro_ci95": [
+      0.1310609375,
+      0.1588140625
+     ],
+     "per_opponent": {
+      "random": 0.5375,
+      "tactical": 0.0245,
+      "lookahead": 0.0,
+      "kaggle_negamax": 0.018500000000000003
+     },
+     "missed_win": 0.7262357414448669,
+     "missed_block": 0.875786357468854,
+     "blunder": 0.16789587852494578,
+     "n_win_opps": 4208,
+     "n_missed_wins": 3056,
+     "n_block_opps": 8107,
+     "n_missed_blocks": 7100,
+     "n_safe_opps": 2305,
+     "n_blunders": 387
+    },
+    "diff_vs_clean": {
+     "mean": -0.141625,
+     "std": 0.01433997090739726,
+     "per_seed": [
+      -0.135,
+      -0.1553125,
+      -0.15375,
+      -0.12062500000000001,
+      -0.1434375
+     ],
+     "ci95": [
+      -0.1581875,
+      -0.12481249999999999
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "sigma": 1.0,
+    "stats": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.1503125,
+      0.128125,
+      0.1178125,
+      0.1375,
+      0.1265625
+     ],
+     "macro_mean": 0.1320625,
+     "macro_std": 0.01236371012782975,
+     "macro_ci95": [
+      0.1194359375,
+      0.14625156250000002
+     ],
+     "per_opponent": {
+      "random": 0.49225,
+      "tactical": 0.013500000000000002,
+      "lookahead": 0.0,
+      "kaggle_negamax": 0.0225
+     },
+     "missed_win": 0.7388282025819265,
+     "missed_block": 0.88719438392641,
+     "blunder": 0.1469716221939856,
+     "n_win_opps": 4028,
+     "n_missed_wins": 2976,
+     "n_block_opps": 8262,
+     "n_missed_blocks": 7330,
+     "n_safe_opps": 2361,
+     "n_blunders": 347
+    },
+    "diff_vs_clean": {
+     "mean": -0.1546875,
+     "std": 0.014226474550112557,
+     "per_seed": [
+      -0.14281249999999998,
+      -0.16031250000000002,
+      -0.176875,
+      -0.14375,
+      -0.1496875
+     ],
+     "ci95": [
+      -0.17200625000000003,
+      -0.138125
+     ],
+     "same_openings": true
+    }
+   }
+  ]
+ },
+ "R3": [
+  {
+   "arm": "threats_shaped_mlp",
+   "fraction": 1.0,
+   "schedule": "scaled",
+   "stats": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "n_games": 8000,
+    "macro_per_seed": [
+     0.33875,
+     0.3446875,
+     0.33093750000000005,
+     0.34062499999999996,
+     0.356875
+    ],
+    "macro_mean": 0.342375,
+    "macro_std": 0.009521255005250081,
+    "macro_ci95": [
+     0.3295625,
+     0.35524999999999995
+    ],
+    "per_opponent": {
+     "random": 0.9664999999999999,
+     "tactical": 0.29724999999999996,
+     "lookahead": 0.0045,
+     "kaggle_negamax": 0.10124999999999999
+    },
+    "missed_win": 0.1036988110964333,
+    "missed_block": 0.4897579143389199,
+    "blunder": 0.25960219478737995,
+    "n_win_opps": 3028,
+    "n_missed_wins": 314,
+    "n_block_opps": 6981,
+    "n_missed_blocks": 3419,
+    "n_safe_opps": 2916,
+    "n_blunders": 757
+   },
+   "diff": null,
+   "val": 0.657,
+   "best_episode": 46800.0,
+   "episodes": 60000
+  },
+  {
+   "arm": "hw3_budget50_fixed_eps",
+   "fraction": 0.5,
+   "schedule": "fixed",
+   "stats": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "n_games": 8000,
+    "macro_per_seed": [
+     0.3209375,
+     0.311875,
+     0.334375,
+     0.3321875,
+     0.3146875
+    ],
+    "macro_mean": 0.3228125,
+    "macro_std": 0.010133387729431845,
+    "macro_ci95": [
+     0.310684375,
+     0.3351265625
+    ],
+    "per_opponent": {
+     "random": 0.9434999999999999,
+     "tactical": 0.25525,
+     "lookahead": 0.0,
+     "kaggle_negamax": 0.0925
+    },
+    "missed_win": 0.12840599455040871,
+    "missed_block": 0.4919193268331775,
+    "blunder": 0.2389728096676737,
+    "n_win_opps": 2936,
+    "n_missed_wins": 377,
+    "n_block_opps": 7487,
+    "n_missed_blocks": 3683,
+    "n_safe_opps": 3310,
+    "n_blunders": 791
+   },
+   "diff": {
+    "mean": -0.0195625,
+    "std": 0.018325400745959147,
+    "per_seed": [
+     -0.0178125,
+     -0.0328125,
+     0.0034375,
+     -0.008437500000000002,
+     -0.0421875
+    ],
+    "ci95": [
+     -0.0376875,
+     -0.001
+    ],
+    "same_openings": true
+   },
+   "val": 0.61825,
+   "best_episode": 27200.0,
+   "episodes": 30000
+  },
+  {
+   "arm": "hw3_budget20_fixed_eps",
+   "fraction": 0.2,
+   "schedule": "fixed",
+   "stats": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "n_games": 8000,
+    "macro_per_seed": [
+     0.29624999999999996,
+     0.2796875,
+     0.31,
+     0.294375,
+     0.2878125
+    ],
+    "macro_mean": 0.293625,
+    "macro_std": 0.011220882457498608,
+    "macro_ci95": [
+     0.2821859375,
+     0.30556562500000006
+    ],
+    "per_opponent": {
+     "random": 0.908,
+     "tactical": 0.17099999999999999,
+     "lookahead": 0.0005,
+     "kaggle_negamax": 0.09500000000000001
+    },
+    "missed_win": 0.18704028021015762,
+    "missed_block": 0.49422462521504057,
+    "blunder": 0.27537109966676765,
+    "n_win_opps": 2855,
+    "n_missed_wins": 534,
+    "n_block_opps": 8138,
+    "n_missed_blocks": 4022,
+    "n_safe_opps": 3301,
+    "n_blunders": 909
+   },
+   "diff": {
+    "mean": -0.04875,
+    "std": 0.019335898042889037,
+    "per_seed": [
+     -0.04250000000000001,
+     -0.065,
+     -0.0209375,
+     -0.04625,
+     -0.06906250000000001
+    ],
+    "ci95": [
+     -0.0676890625,
+     -0.028875000000000005
+    ],
+    "same_openings": true
+   },
+   "val": 0.5695,
+   "best_episode": 4600.0,
+   "episodes": 12000
+  },
+  {
+   "arm": "hw3_budget50",
+   "fraction": 0.5,
+   "schedule": "scaled",
+   "stats": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "n_games": 8000,
+    "macro_per_seed": [
+     0.33625,
+     0.33281249999999996,
+     0.34624999999999995,
+     0.345625,
+     0.34218750000000003
+    ],
+    "macro_mean": 0.340625,
+    "macro_std": 0.00590037737140601,
+    "macro_ci95": [
+     0.3299359375,
+     0.3509390625
+    ],
+    "per_opponent": {
+     "random": 0.9637500000000001,
+     "tactical": 0.2855,
+     "lookahead": 0.0,
+     "kaggle_negamax": 0.11325
+    },
+    "missed_win": 0.09963223002340355,
+    "missed_block": 0.45886120005568704,
+    "blunder": 0.31710709318497915,
+    "n_win_opps": 2991,
+    "n_missed_wins": 298,
+    "n_block_opps": 7183,
+    "n_missed_blocks": 3296,
+    "n_safe_opps": 2876,
+    "n_blunders": 912
+   },
+   "diff": {
+    "mean": -0.0017499999999999994,
+    "std": 0.012320191125749632,
+    "per_seed": [
+     -0.0024999999999999996,
+     -0.011875,
+     0.015312500000000001,
+     0.005,
+     -0.014687500000000001
+    ],
+    "ci95": [
+     -0.0160640625,
+     0.012692187499999974
+    ],
+    "same_openings": true
+   },
+   "val": 0.6315,
+   "best_episode": 27600.0,
+   "episodes": 30000
+  },
+  {
+   "arm": "hw3_budget20",
+   "fraction": 0.2,
+   "schedule": "scaled",
+   "stats": {
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "n_games": 8000,
+    "macro_per_seed": [
+     0.3234375,
+     0.328125,
+     0.32531249999999995,
+     0.33687500000000004,
+     0.3321875
+    ],
+    "macro_mean": 0.3291875,
+    "macro_std": 0.005415364426795329,
+    "macro_ci95": [
+     0.3196234375,
+     0.339125
+    ],
+    "per_opponent": {
+     "random": 0.967,
+     "tactical": 0.22999999999999998,
+     "lookahead": 0.0005,
+     "kaggle_negamax": 0.11925
+    },
+    "missed_win": 0.0974003466204506,
+    "missed_block": 0.45878861459598,
+    "blunder": 0.3251759973181361,
+    "n_win_opps": 2885,
+    "n_missed_wins": 281,
+    "n_block_opps": 7413,
+    "n_missed_blocks": 3401,
+    "n_safe_opps": 2983,
+    "n_blunders": 970
+   },
+   "diff": {
+    "mean": -0.013187500000000001,
+    "std": 0.008579249129440176,
+    "per_seed": [
+     -0.015312500000000005,
+     -0.0165625,
+     -0.005624999999999999,
+     -0.003749999999999999,
+     -0.0246875
+    ],
+    "ci95": [
+     -0.025939062500000002,
+     6.249999999999663e-05
+    ],
+    "same_openings": true
+   },
+   "val": 0.6100000000000001,
+   "best_episode": 10400.0,
+   "episodes": 12000
+  }
+ ],
+ "R4": {
+  "openings": [
+   {
+    "opening": 0,
+    "selected": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.3615625,
+      0.36625,
+      0.37562500000000004,
+      0.3875,
+      0.3921875
+     ],
+     "macro_mean": 0.37662500000000004,
+     "macro_std": 0.013190683857366912,
+     "macro_ci95": [
+      0.36275,
+      0.39131406250000006
+     ],
+     "per_opponent": {
+      "random": 0.983,
+      "tactical": 0.41025,
+      "lookahead": 0.0,
+      "kaggle_negamax": 0.11325
+     },
+     "missed_win": 0.09193302891933029,
+     "missed_block": 0.47801265236846163,
+     "blunder": 0.254424040066778,
+     "n_win_opps": 3285,
+     "n_missed_wins": 302,
+     "n_block_opps": 6481,
+     "n_missed_blocks": 3098,
+     "n_safe_opps": 2995,
+     "n_blunders": 762
+    },
+    "reference": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.3421875,
+      0.34125,
+      0.35500000000000004,
+      0.32125,
+      0.32875
+     ],
+     "macro_mean": 0.33768750000000003,
+     "macro_std": 0.013064593133733652,
+     "macro_ci95": [
+      0.3237484375,
+      0.351503125
+     ],
+     "per_opponent": {
+      "random": 0.9665000000000001,
+      "tactical": 0.31775000000000003,
+      "lookahead": 0.0,
+      "kaggle_negamax": 0.06649999999999999
+     },
+     "missed_win": 0.21642877949315467,
+     "missed_block": 0.8854928971157985,
+     "blunder": 0.09286482610254572,
+     "n_win_opps": 3433,
+     "n_missed_wins": 743,
+     "n_block_opps": 4646,
+     "n_missed_blocks": 4114,
+     "n_safe_opps": 2789,
+     "n_blunders": 259
+    },
+    "diff": {
+     "mean": 0.0389375,
+     "std": 0.02376192135013497,
+     "per_seed": [
+      0.019375,
+      0.025,
+      0.020624999999999998,
+      0.06625,
+      0.06343750000000001
+     ],
+     "ci95": [
+      0.018000000000000002,
+      0.06037656249999999
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "opening": 2,
+    "selected": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.33875,
+      0.3446875,
+      0.33093750000000005,
+      0.34062499999999996,
+      0.356875
+     ],
+     "macro_mean": 0.342375,
+     "macro_std": 0.009521255005250081,
+     "macro_ci95": [
+      0.3295625,
+      0.35524999999999995
+     ],
+     "per_opponent": {
+      "random": 0.9664999999999999,
+      "tactical": 0.29724999999999996,
+      "lookahead": 0.0045,
+      "kaggle_negamax": 0.10124999999999999
+     },
+     "missed_win": 0.1036988110964333,
+     "missed_block": 0.4897579143389199,
+     "blunder": 0.25960219478737995,
+     "n_win_opps": 3028,
+     "n_missed_wins": 314,
+     "n_block_opps": 6981,
+     "n_missed_blocks": 3419,
+     "n_safe_opps": 2916,
+     "n_blunders": 757
+    },
+    "reference": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.29312499999999997,
+      0.2884375,
+      0.29468750000000005,
+      0.28125,
+      0.27625
+     ],
+     "macro_mean": 0.28674999999999995,
+     "macro_std": 0.007857992547400394,
+     "macro_ci95": [
+      0.2756859375,
+      0.2979390625
+     ],
+     "per_opponent": {
+      "random": 0.9109999999999999,
+      "tactical": 0.1895,
+      "lookahead": 0.001,
+      "kaggle_negamax": 0.0455
+     },
+     "missed_win": 0.28709476309226933,
+     "missed_block": 0.859920777817789,
+     "blunder": 0.22962583290620195,
+     "n_win_opps": 3208,
+     "n_missed_wins": 921,
+     "n_block_opps": 5554,
+     "n_missed_blocks": 4776,
+     "n_safe_opps": 1951,
+     "n_blunders": 448
+    },
+    "diff": {
+     "mean": 0.055624999999999994,
+     "std": 0.016694637986491352,
+     "per_seed": [
+      0.045625,
+      0.05625,
+      0.03625,
+      0.05937499999999999,
+      0.080625
+     ],
+     "ci95": [
+      0.039125,
+      0.0721875
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "opening": 4,
+    "selected": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.32500000000000007,
+      0.32687499999999997,
+      0.32375000000000004,
+      0.33687500000000004,
+      0.34
+     ],
+     "macro_mean": 0.3305,
+     "macro_std": 0.007413564426104353,
+     "macro_ci95": [
+      0.31781093750000006,
+      0.34356406249999993
+     ],
+     "per_opponent": {
+      "random": 0.9447500000000002,
+      "tactical": 0.20525000000000002,
+      "lookahead": 0.045,
+      "kaggle_negamax": 0.127
+     },
+     "missed_win": 0.12277759141227776,
+     "missed_block": 0.4685182857861003,
+     "blunder": 0.2655161973963064,
+     "n_win_opps": 2981,
+     "n_missed_wins": 366,
+     "n_block_opps": 7957,
+     "n_missed_blocks": 3728,
+     "n_safe_opps": 3303,
+     "n_blunders": 877
+    },
+    "reference": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.27656250000000004,
+      0.26687500000000003,
+      0.2690625,
+      0.259375,
+      0.2625
+     ],
+     "macro_mean": 0.266875,
+     "macro_std": 0.006595897162251704,
+     "macro_ci95": [
+      0.2548734375,
+      0.278125
+     ],
+     "per_opponent": {
+      "random": 0.8600000000000001,
+      "tactical": 0.10425,
+      "lookahead": 0.042,
+      "kaggle_negamax": 0.061250000000000006
+     },
+     "missed_win": 0.3775241439859526,
+     "missed_block": 0.8585193512124618,
+     "blunder": 0.225201072386059,
+     "n_win_opps": 3417,
+     "n_missed_wins": 1290,
+     "n_block_opps": 6227,
+     "n_missed_blocks": 5346,
+     "n_safe_opps": 2238,
+     "n_blunders": 504
+    },
+    "diff": {
+     "mean": 0.06362500000000001,
+     "std": 0.013310812686496644,
+     "per_seed": [
+      0.048437499999999994,
+      0.06000000000000001,
+      0.0546875,
+      0.0775,
+      0.0775
+     ],
+     "ci95": [
+      0.048625,
+      0.07913749999999993
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "opening": 6,
+    "selected": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.3459375,
+      0.34156249999999994,
+      0.33,
+      0.33187500000000003,
+      0.3353125
+     ],
+     "macro_mean": 0.33693750000000006,
+     "macro_std": 0.006685601365995414,
+     "macro_ci95": [
+      0.3229328125,
+      0.3500015625
+     ],
+     "per_opponent": {
+      "random": 0.9167499999999998,
+      "tactical": 0.19575,
+      "lookahead": 0.0905,
+      "kaggle_negamax": 0.14475
+     },
+     "missed_win": 0.12761096605744127,
+     "missed_block": 0.4998623348017621,
+     "blunder": 0.28068475452196384,
+     "n_win_opps": 3064,
+     "n_missed_wins": 391,
+     "n_block_opps": 7264,
+     "n_missed_blocks": 3631,
+     "n_safe_opps": 3096,
+     "n_blunders": 869
+    },
+    "reference": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.264375,
+      0.26406250000000003,
+      0.260625,
+      0.25968749999999996,
+      0.2621875
+     ],
+     "macro_mean": 0.2621875,
+     "macro_std": 0.0020610790559801714,
+     "macro_ci95": [
+      0.24937187500000002,
+      0.274315625
+     ],
+     "per_opponent": {
+      "random": 0.8004999999999999,
+      "tactical": 0.08850000000000001,
+      "lookahead": 0.07250000000000001,
+      "kaggle_negamax": 0.08725000000000001
+     },
+     "missed_win": 0.44935543278084716,
+     "missed_block": 0.859800881344867,
+     "blunder": 0.22871606074551312,
+     "n_win_opps": 3801,
+     "n_missed_wins": 1708,
+     "n_block_opps": 6127,
+     "n_missed_blocks": 5268,
+     "n_safe_opps": 2173,
+     "n_blunders": 497
+    },
+    "diff": {
+     "mean": 0.07475000000000001,
+     "std": 0.004797663819506326,
+     "per_seed": [
+      0.08156250000000001,
+      0.0775,
+      0.069375,
+      0.07218749999999999,
+      0.07312500000000001
+     ],
+     "ci95": [
+      0.063059375,
+      0.08744062499999998
+     ],
+     "same_openings": true
+    }
+   },
+   {
+    "opening": 8,
+    "selected": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.34875,
+      0.3340625,
+      0.33187500000000003,
+      0.32781249999999995,
+      0.34375
+     ],
+     "macro_mean": 0.33724999999999994,
+     "macro_std": 0.008697947854235515,
+     "macro_ci95": [
+      0.321934375,
+      0.3523140625
+     ],
+     "per_opponent": {
+      "random": 0.8917499999999998,
+      "tactical": 0.199,
+      "lookahead": 0.0975,
+      "kaggle_negamax": 0.16075
+     },
+     "missed_win": 0.14491362763915547,
+     "missed_block": 0.5356269113149847,
+     "blunder": 0.29519368723098993,
+     "n_win_opps": 3126,
+     "n_missed_wins": 453,
+     "n_block_opps": 6540,
+     "n_missed_blocks": 3503,
+     "n_safe_opps": 2788,
+     "n_blunders": 823
+    },
+    "reference": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 8000,
+     "macro_per_seed": [
+      0.265625,
+      0.26718749999999997,
+      0.258125,
+      0.26218749999999996,
+      0.2690625
+     ],
+     "macro_mean": 0.2644375,
+     "macro_std": 0.004338013298158499,
+     "macro_ci95": [
+      0.2514375,
+      0.27725
+     ],
+     "per_opponent": {
+      "random": 0.7797499999999999,
+      "tactical": 0.1085,
+      "lookahead": 0.06999999999999999,
+      "kaggle_negamax": 0.0995
+     },
+     "missed_win": 0.4880952380952381,
+     "missed_block": 0.8569694868238558,
+     "blunder": 0.21697684975034046,
+     "n_win_opps": 4116,
+     "n_missed_wins": 2009,
+     "n_block_opps": 5768,
+     "n_missed_blocks": 4943,
+     "n_safe_opps": 2203,
+     "n_blunders": 478
+    },
+    "diff": {
+     "mean": 0.0728125,
+     "std": 0.007029513674501245,
+     "per_seed": [
+      0.083125,
+      0.066875,
+      0.07375,
+      0.065625,
+      0.0746875
+     ],
+     "ci95": [
+      0.0605625,
+      0.0856875
+     ],
+     "same_openings": true
+    }
+   }
+  ],
+  "new_opponents": {
+   "stats": {
+    "threats_shaped_mlp": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 6000,
+     "macro_per_seed": [
+      0.04416666666666667,
+      0.06999999999999999,
+      0.055,
+      0.07583333333333334,
+      0.07083333333333335
+     ],
+     "macro_mean": 0.06316666666666668,
+     "macro_std": 0.013168248850085489,
+     "macro_ci95": [
+      0.048162500000000004,
+      0.07816666666666666
+     ],
+     "per_opponent": {
+      "lookahead1": 0.18550000000000003,
+      "lookahead2": 0.0034999999999999996,
+      "lookahead4": 0.0005
+     },
+     "missed_win": 0.005249343832020997,
+     "missed_block": 0.3888563907575314,
+     "blunder": 0.29278305963699225,
+     "n_win_opps": 381,
+     "n_missed_wins": 2,
+     "n_block_opps": 6838,
+     "n_missed_blocks": 2659,
+     "n_safe_opps": 4628,
+     "n_blunders": 1355
+    },
+    "baseline_dqn": {
+     "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 6000,
+     "macro_per_seed": [
+      0.06083333333333333,
+      0.050833333333333335,
+      0.057916666666666665,
+      0.04416666666666667,
+      0.05333333333333334
+     ],
+     "macro_mean": 0.05341666666666667,
+     "macro_std": 0.006471089552772391,
+     "macro_ci95": [
+      0.043000000000000003,
+      0.06508333333333333
+     ],
+     "per_opponent": {
+      "lookahead1": 0.16024999999999998,
+      "lookahead2": 0.0,
+      "lookahead4": 0.0
+     },
+     "missed_win": 0.03614457831325301,
+     "missed_block": 0.8623129801860089,
+     "blunder": 0.2449528936742934,
+     "n_win_opps": 332,
+     "n_missed_wins": 12,
+     "n_block_opps": 4946,
+     "n_missed_blocks": 4265,
+     "n_safe_opps": 2229,
+     "n_blunders": 546
+    }
+   },
+   "references": {
+    "tactical": {
+     "seeds": [
+      0
+     ],
+     "n_games": 1200,
+     "macro_per_seed": [
+      0.043750000000000004
+     ],
+     "macro_mean": 0.043750000000000004,
+     "macro_std": 0.0,
+     "macro_ci95": [
+      0.03333333333333333,
+      0.05541666666666667
+     ],
+     "per_opponent": {
+      "lookahead1": 0.07375,
+      "lookahead2": 0.0475,
+      "lookahead4": 0.01
+     },
+     "missed_win": 0.0,
+     "missed_block": 0.0,
+     "blunder": 0.0,
+     "n_win_opps": 44,
+     "n_missed_wins": 0,
+     "n_block_opps": 2595,
+     "n_missed_blocks": 0,
+     "n_safe_opps": 3221,
+     "n_blunders": 0
+    },
+    "lookahead": {
+     "seeds": [
+      0
+     ],
+     "n_games": 1200,
+     "macro_per_seed": [
+      0.5820833333333333
+     ],
+     "macro_mean": 0.5820833333333333,
+     "macro_std": 0.0,
+     "macro_ci95": [
+      0.5570729166666666,
+      0.6075
+     ],
+     "per_opponent": {
+      "lookahead1": 0.76125,
+      "lookahead2": 0.54125,
+      "lookahead4": 0.44375
+     },
+     "missed_win": 0.0,
+     "missed_block": 0.053304904051172705,
+     "blunder": 0.0,
+     "n_win_opps": 650,
+     "n_missed_wins": 0,
+     "n_block_opps": 2345,
+     "n_missed_blocks": 125,
+     "n_safe_opps": 3854,
+     "n_blunders": 0
+    }
+   },
+   "ladder": [
+    "lookahead1",
+    "lookahead2",
+    "lookahead",
+    "lookahead4"
+   ]
+  }
+ }
+}
