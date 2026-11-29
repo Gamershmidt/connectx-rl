@@ -93,6 +93,36 @@ class DQNAgent(Agent):
         return cls(net, name=f"dqn[{Path(path).parent.name}/{Path(path).stem}]")
 
 
+class NoisyDQNAgent(DQNAgent):
+    """ДЗ3, проверка устойчивости: гауссовский шум N(0, sigma²) на входных плоскостях `channels`.
+
+    Шум берётся из генератора агента (третий независимый поток партии), поэтому дебют и
+    ходы соперника остаются теми же, что без шума, и сравнение по уровням шума парное.
+    """
+
+    def __init__(self, net: QNet, sigma: float, channels: list[int], name: str = "noisy_dqn") -> None:
+        super().__init__(net, name)
+        n_ch = 4 if self.features == "threats" else 2
+        if sigma < 0 or not channels or any(not 0 <= c < n_ch for c in channels):
+            raise ValueError(f"noise: sigma >= 0, каналы из 0..{n_ch - 1}")
+        self.sigma, self.channels = float(sigma), sorted(set(channels))
+
+    def act(self, board: Board, rng: np.random.Generator) -> int:
+        x = board.planes(self.features)
+        if self.sigma > 0:
+            x[self.channels] += rng.normal(0.0, self.sigma, size=(len(self.channels), ROWS, COLS)).astype(np.float32)
+        q = numpy_forward(self.weights, x)
+        q[~board.legal_mask()] = -np.inf
+        return int(np.argmax(q))
+
+    @classmethod
+    def from_spec(cls, spec: str) -> "NoisyDQNAgent":
+        """'noisydqn:<sigma>:<каналы через запятую>:<путь к чекпойнту>'."""
+        sigma, channels, path = spec[len("noisydqn:"):].split(":", 2)
+        return cls(load_qnet(path), float(sigma), [int(c) for c in channels.split(",")],
+                   name=f"noisy_dqn[{Path(path).parent.name}, sigma={sigma}, ch={channels}]")
+
+
 def save_checkpoint(path: str | Path, net: QNet, **meta) -> None:
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     torch.save({"state_dict": net.state_dict(), "hidden": net.hidden, "conv": net.conv,
